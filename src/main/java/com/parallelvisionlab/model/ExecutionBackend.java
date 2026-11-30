@@ -5,6 +5,7 @@ public enum ExecutionBackend {
 
     SEQUENTIAL("Sequential Java"),
     EXECUTOR("Java Multithreading"),
-    FORK_JOIN("Java Fork/Join");
+    FORK_JOIN("Java Fork/Join"),
+    CUDA_BASIC("CUDA GPU — Basic Kernel");
 
 }
