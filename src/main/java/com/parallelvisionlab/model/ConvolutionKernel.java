@@ -1,12 +1,16 @@
-package model;
+package com.parallelvisionlab.model;
 
-public class ConvolutionKernel 
-{
-    
+/** Immutable square odd-sized kernel; weights are applied in row-major order (correlation). */
+public final class ConvolutionKernel {
+
     private final int size;
+
     private final double[] weights;
 
     public ConvolutionKernel(int size, double[] weights) {
-}
+        if (size < 1 || size > 31) {
+            throw new IllegalArgumentException("Kernel must be square, odd-sized, and between 1 and 31.");
+        }
+    }
 
 }
