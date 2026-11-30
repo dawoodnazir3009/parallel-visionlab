@@ -20,4 +20,8 @@ public enum ExecutionBackend {
         return label;
     }
 
+    public boolean gpu() {
+        return false;
+    }
+
 }
