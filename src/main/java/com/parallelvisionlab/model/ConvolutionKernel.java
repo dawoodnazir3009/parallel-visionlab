@@ -21,6 +21,10 @@ public final class ConvolutionKernel {
 
             magnitude += Math.abs(weight);
         }
+
+        if (magnitude > 1_000_000) {
+            throw new IllegalArgumentException("Kernel magnitude is too large.");
+        }
     }
 
 }
