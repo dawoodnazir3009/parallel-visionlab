@@ -29,7 +29,10 @@ public final class VisionLabApplication extends Application {
                         .getResource("/com/parallelvisionlab/workspace.css")
                         .toExternalForm()
         );
+
+        stage.setScene(scene);
     }
 }
+
 
 
