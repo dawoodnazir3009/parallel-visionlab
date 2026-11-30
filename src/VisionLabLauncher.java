@@ -39,7 +39,20 @@ public final class VisionLabLauncher {
                 VisionLabApplication.class, args);
     }
 
+    private static void selfTest(boolean includeGpu) throws Exception {
+
+        int[] pixels = new int[19 * 23];
+
+        java.util.Random random = new java.util.Random(19);
+
+        for (int i = 0; i < pixels.length; i++) {
+            pixels[i] = random.nextInt();
+        }
+
+    }
+
 }
+
 
 
 
