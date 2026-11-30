@@ -1,3 +1,4 @@
+
 package com.parallelvisionlab;
 
 import com.parallelvisionlab.engine.*;
@@ -105,9 +106,28 @@ public final class VisionLabLauncher {
             }
         }
 
+        Path file = Files.createTempFile(
+                "visionlab-selftest-", ".png");
+
+        try {
+
+            new PngExporter().save(source, file);
+
+            if (javax.imageio.ImageIO.read(file.toFile())
+                    .getWidth() != 19) {
+
+                throw new IllegalStateException(
+                        "PNG self-test failed");
+            }
+
+        } finally {
+            Files.deleteIfExists(file);
+        }
+
     }
 
 }
+
 
 
 
