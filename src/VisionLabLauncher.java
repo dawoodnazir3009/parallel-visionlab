@@ -35,7 +35,11 @@ public final class VisionLabLauncher {
             return;
         }
 
+        javafx.application.Application.launch(
+                VisionLabApplication.class, args);
     }
 
 }
+
+
 
