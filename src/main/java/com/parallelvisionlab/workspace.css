@@ -149,3 +149,21 @@
     -fx-font-weight: bold;
     -fx-text-fill: #dce5f4;
 }
+
+/* Metric cards and notices */
+.sample-notice {
+    -fx-text-fill: #a9cbff;
+    -fx-font-size: 11px;
+}
+
+/* Status indicator */
+.status-pill {
+    -fx-background-color: #153c32;
+    -fx-text-fill: #6ee7b7;
+    -fx-padding: 6 10;
+    -fx-background-radius: 20;
+    -fx-border-color: #24664f;
+    -fx-border-radius: 20;
+    -fx-font-size: 10px;
+}
+
