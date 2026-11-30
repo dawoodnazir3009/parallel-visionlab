@@ -13,3 +13,14 @@
     -fx-faint-focus-color: transparent;
     -fx-text-background-color: #e2e8f0;
 }
+
+/* Default label appearance */
+.label {
+    -fx-text-fill: #e2e8f0;
+}
+
+/* Secondary and muted text */
+.muted {
+    -fx-text-fill: #94a3b8;
+    -fx-font-size: 11px;
+}
