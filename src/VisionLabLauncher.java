@@ -16,4 +16,8 @@ public final class VisionLabLauncher {
     private VisionLabLauncher() {
     }
 
+    public static void main(String[] args) throws Exception {
+
+    }
+
 }
