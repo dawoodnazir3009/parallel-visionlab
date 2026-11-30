@@ -28,6 +28,14 @@ public final class VisionLabLauncher {
             return;
         }
 
+        if (args.length == 2 &&
+                args[0].equals("--benchmark-demo")) {
+
+            benchmarkDemo(Path.of(args[1]));
+            return;
+        }
+
     }
 
 }
+
