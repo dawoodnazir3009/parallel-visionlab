@@ -41,7 +41,13 @@ public final class VisionLabApplication extends Application {
     public static void main(String[] args) {
         launch(args);
     }
+
+    @Override
+    public void stop() {
+
+    }
 }
+
 
 
 
