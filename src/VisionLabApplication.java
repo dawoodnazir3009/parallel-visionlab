@@ -1,3 +1,4 @@
+
 package com.parallelvisionlab;
 
 import javafx.application.Application;
@@ -13,4 +14,8 @@ public final class VisionLabApplication extends Application {
 
     private LabShell shell;
 
+    @Override
+    public void start(Stage stage) {
+
+    }
 }
