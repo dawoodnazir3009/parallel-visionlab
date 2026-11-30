@@ -260,6 +260,40 @@
     -fx-border-color: #5793ff;
 }
 
+/* Combo boxes and text fields */
+.combo-box,
+.text-field {
+    -fx-background-color: #0d1626;
+    -fx-border-color: #334158;
+    -fx-border-radius: 7;
+    -fx-background-radius: 7;
+    -fx-padding: 6;
+    -fx-text-fill: #e2e8f0;
+}
+
+.combo-box .list-cell {
+    -fx-text-fill: #e2e8f0;
+}
+
+/* Dropdown popup */
+.combo-box-popup .list-view {
+    -fx-background-color: #111a2a;
+}
+
+.combo-box-popup .list-cell {
+    -fx-background-color: #111a2a;
+    -fx-padding: 9;
+}
+
+.combo-box-popup .list-cell:hover {
+    -fx-background-color: #1e3356;
+}
+
+/* Input focus */
+.combo-box:focused,
+.text-field:focused {
+    -fx-border-color: #5793ff;
+}
 
 
 
