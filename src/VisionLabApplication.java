@@ -11,4 +11,6 @@ import com.parallelvisionlab.ui.LabShell;
  */
 public final class VisionLabApplication extends Application {
 
+    private LabShell shell;
+
 }
