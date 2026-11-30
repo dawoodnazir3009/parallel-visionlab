@@ -1,4 +1,3 @@
-
 package com.parallelvisionlab;
 
 import com.parallelvisionlab.engine.*;
@@ -81,6 +80,29 @@ public final class VisionLabLauncher {
 
         if (includeGpu && CudaProcessor.available()) {
 
+            for (boolean tiled : new boolean[]{false, true}) {
+
+                for (var operation : FilterOperation.values()) {
+
+                    var request =
+                            new ProcessingRequest(operation, 2, 1.2);
+
+                    try (var gpu = new CudaProcessor(
+                            CudaProcessor.executable(),
+                            tiled,
+                            Duration.ofSeconds(60))) {
+
+                        if (!ImageValidation.compare(
+                                reference.process(source, request),
+                                gpu.process(source, request),
+                                1).passed()) {
+
+                            throw new IllegalStateException(
+                                    "GPU self-test failed: " + operation);
+                        }
+                    }
+                }
+            }
         }
 
     }
