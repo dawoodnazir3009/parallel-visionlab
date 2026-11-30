@@ -27,6 +27,7 @@ public final class ConvolutionKernel {
         }
 
         this.size = size;
+        this.weights = weights.clone();
     }
 
 }
