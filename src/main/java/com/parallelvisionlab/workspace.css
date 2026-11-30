@@ -369,4 +369,35 @@
     -fx-padding: 9;
 }
 
+/* Chart layout and plot background */
+.chart {
+    -fx-padding: 0;
+}
+
+.chart-plot-background {
+    -fx-background-color: #0d1727;
+}
+
+/* Chart grid lines */
+.chart-horizontal-grid-lines,
+.chart-vertical-grid-lines {
+    -fx-stroke: #26354b;
+}
+
+/* Chart data series */
+.chart-series-line {
+    -fx-stroke: #5793ff;
+    -fx-stroke-width: 2;
+}
+
+/* Chart axes and labels */
+.axis {
+    -fx-tick-label-fill: #94a3b8;
+    -fx-font-size: 9px;
+}
+
+.axis-label {
+    -fx-text-fill: #94a3b8;
+}
+
 
