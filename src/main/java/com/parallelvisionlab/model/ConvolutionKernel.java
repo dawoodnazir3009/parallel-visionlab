@@ -13,6 +13,12 @@ public final class ConvolutionKernel {
         }
 
         double magnitude = 0;
+
+        for (double weight : weights) {
+            if (!Double.isFinite(weight)) {
+                throw new IllegalArgumentException("Kernel weights must be finite.");
+            }
+        }
     }
 
 }
