@@ -1,3 +1,4 @@
+
 package com.parallelvisionlab.ui;
 
 import java.util.EnumMap;
@@ -25,4 +26,19 @@ public final class LabShell extends BorderPane implements AutoCloseable {
     private final ScrollPane scroll = new ScrollPane(content);
 
     private final LabSession session;
+
+    /**
+     * Creates a lab shell with a new session.
+     */
+    public LabShell(Stage owner) {
+        this(owner, new LabSession());
+    }
+
+    /**
+     * Creates a lab shell using the supplied session.
+     */
+    LabShell(Stage owner, LabSession session) {
+        this.session = session;
+    }
 }
+
