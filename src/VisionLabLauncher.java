@@ -145,6 +145,26 @@ public final class VisionLabLauncher {
             }
         }
 
+        var run = new com.parallelvisionlab.benchmark.BenchmarkRunner(
+                CudaProcessor.available())
+                .run(
+                        new PixelImage(width, height, pixels),
+                        "synthetic-gradient-512x512",
+                        new ProcessingRequest(
+                                FilterOperation.GAUSSIAN, 2, 1.2),
+                        new com.parallelvisionlab.benchmark.BenchmarkConfig(
+                                3,
+                                5,
+                                ProcessingEngines.automaticWorkers(),
+                                32),
+                        p -> {
+                        });
+
+        Files.writeString(
+                output,
+                com.parallelvisionlab.benchmark.BenchmarkCsv.encode(
+                        java.util.List.of(run)));
+
     }
 
 }
