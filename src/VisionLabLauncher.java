@@ -49,6 +49,9 @@ public final class VisionLabLauncher {
             pixels[i] = random.nextInt();
         }
 
+        var source = new PixelImage(19, 23, pixels);
+        var reference = new SequentialProcessor();
+
     }
 
 }
