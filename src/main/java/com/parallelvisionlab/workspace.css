@@ -226,5 +226,40 @@
     -fx-text-fill: white;
 }
 
+/* Button focus and disabled states */
+.button:focused {
+    -fx-border-color: #a9cbff;
+    -fx-border-width: 1;
+    -fx-padding: 9 13;
+}
+
+.button:disabled {
+    -fx-opacity: 0.5;
+}
+
+/* Sidebar navigation buttons */
+.button.nav-button {
+    -fx-background-color: transparent;
+    -fx-border-color: transparent;
+    -fx-text-fill: #94a3b8;
+    -fx-alignment: center-left;
+    -fx-padding: 11 10;
+    -fx-font-weight: normal;
+}
+
+.button.nav-button:hover {
+    -fx-background-color: #1a2639;
+}
+
+.button.nav-button.active {
+    -fx-background-color: #1e3356;
+    -fx-text-fill: #a9cbff;
+}
+
+.button.nav-button:focused {
+    -fx-border-color: #5793ff;
+}
+
+
 
 
