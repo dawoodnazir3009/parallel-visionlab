@@ -12,7 +12,7 @@ public enum ExecutionBackend {
     private final String label;
 
     ExecutionBackend(String label) {
-
+        this.label = label;
     }
 
 }
