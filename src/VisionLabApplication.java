@@ -21,6 +21,8 @@ public final class VisionLabApplication extends Application {
         stage.setTitle("Parallel VisionLab");
 
         shell = new LabShell(stage);
+
+        Scene scene = new Scene(shell, 1280, 840);
     }
 }
 
