@@ -11,6 +11,8 @@ public final class ConvolutionKernel {
         if (size < 1 || size > 31 || size % 2 == 0 || weights == null || weights.length != size * size) {
             throw new IllegalArgumentException("Kernel must be square, odd-sized, and between 1 and 31.");
         }
+
+        double magnitude = 0;
     }
 
 }
