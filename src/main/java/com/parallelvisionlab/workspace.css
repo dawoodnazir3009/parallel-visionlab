@@ -400,4 +400,32 @@
     -fx-text-fill: #94a3b8;
 }
 
+/* Core visualization elements */
+.core {
+    -fx-background-color: #0d1727;
+    -fx-border-color: #26374c;
+    -fx-border-radius: 6;
+    -fx-background-radius: 6;
+    -fx-padding: 9 12;
+    -fx-text-fill: #9fb0c7;
+    -fx-font-size: 10px;
+}
+
+/* Scrollbars */
+.scroll-bar {
+    -fx-background-color: #0b101b;
+}
+
+.scroll-bar .thumb {
+    -fx-background-color: #334158;
+    -fx-background-radius: 8;
+}
+
+/* Tooltips */
+.tooltip {
+    -fx-background-color: #253745;
+    -fx-text-fill: #e2e8f0;
+}
+
+
 
