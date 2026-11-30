@@ -44,7 +44,9 @@ public final class VisionLabApplication extends Application {
 
     @Override
     public void stop() {
-
+        if (shell != null) {
+            shell.close();
+        }
     }
 }
 
