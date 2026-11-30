@@ -24,3 +24,33 @@
     -fx-text-fill: #94a3b8;
     -fx-font-size: 11px;
 }
+
+/* Dashboard sidebar */
+.sidebar {
+    -fx-background-color: #0e1523;
+    -fx-border-color: transparent #263044 transparent transparent;
+    -fx-padding: 22 12;
+}
+
+/* Application brand */
+.brand {
+    -fx-font-size: 14px;
+    -fx-font-weight: bold;
+}
+
+/* Brand icon background */
+.brand-mark {
+    -fx-background-color: #2563eb;
+    -fx-background-radius: 8;
+    -fx-padding: 5 8;
+    -fx-font-size: 17px;
+    -fx-text-fill: white;
+}
+
+/* Sidebar navigation section headings */
+.nav-section {
+    -fx-padding: 19 10 8 10;
+    -fx-font-size: 13px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #dce5f4;
+}
