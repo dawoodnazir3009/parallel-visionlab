@@ -126,6 +126,27 @@ public final class VisionLabLauncher {
 
     }
 
+    private static void benchmarkDemo(Path output) throws Exception {
+
+        int width = 512;
+        int height = 512;
+
+        int[] pixels = new int[width * height];
+
+        for (int y = 0; y < height; y++) {
+
+            for (int x = 0; x < width; x++) {
+
+                pixels[y * width + x] =
+                        0xff000000
+                                | ((x % 256) << 16)
+                                | ((y % 256) << 8)
+                                | ((x + y) % 256);
+            }
+        }
+
+    }
+
 }
 
 
