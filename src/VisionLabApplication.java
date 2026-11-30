@@ -34,8 +34,11 @@ public final class VisionLabApplication extends Application {
 
         stage.setMinWidth(1000);
         stage.setMinHeight(650);
+
+        stage.show();
     }
 }
+
 
 
 
