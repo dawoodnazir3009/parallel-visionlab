@@ -18,6 +18,8 @@ public final class ConvolutionKernel {
             if (!Double.isFinite(weight)) {
                 throw new IllegalArgumentException("Kernel weights must be finite.");
             }
+
+            magnitude += Math.abs(weight);
         }
     }
 
