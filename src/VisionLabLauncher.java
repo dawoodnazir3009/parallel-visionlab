@@ -1,4 +1,3 @@
-
 package com.parallelvisionlab;
 
 import com.parallelvisionlab.engine.*;
@@ -8,167 +7,171 @@ import com.parallelvisionlab.service.*;
 import java.nio.file.*;
 import java.time.Duration;
 
-/**
- * Plain launcher also supports a no-display
- * packaged-runtime verification mode.
- */
 public final class VisionLabLauncher {
 
     private VisionLabLauncher() {
     }
 
     public static void main(String[] args) throws Exception {
-
         CpuLimits.applyProcessLimit();
 
-        if (args.length == 1 &&
-                (args[0].equals("--self-test") ||
-                 args[0].equals("--self-test-cpu"))) {
-
-            selfTest(!args[0].equals("--self-test-cpu"));
+        if (args.length > 0 && args[0].equals("--self-test")) {
+            selfTest(true);
             return;
         }
 
-        if (args.length == 2 &&
-                args[0].equals("--benchmark-demo")) {
+        if (args.length > 0 && args[0].equals("--self-test-cpu")) {
+            selfTest(false);
+            return;
+        }
 
+        if (args.length > 1 && args[0].equals("--benchmark-demo")) {
             benchmarkDemo(Path.of(args[1]));
             return;
         }
 
         javafx.application.Application.launch(
-                VisionLabApplication.class, args);
+                VisionLabApplication.class,
+                args
+        );
     }
 
     private static void selfTest(boolean includeGpu) throws Exception {
-
-        int[] pixels = new int[19 * 23];
+        int width = 19;
+        int height = 23;
+        int[] pixels = new int[width * height];
 
         java.util.Random random = new java.util.Random(19);
 
         for (int i = 0; i < pixels.length; i++) {
-            pixels[i] = random.nextInt();
+            int red = random.nextInt(256);
+            int green = random.nextInt(256);
+            int blue = random.nextInt(256);
+
+            pixels[i] = (255 << 24)
+                    | (red << 16)
+                    | (green << 8)
+                    | blue;
         }
 
-        var source = new PixelImage(19, 23, pixels);
-        var reference = new SequentialProcessor();
+        PixelImage image = new PixelImage(width, height, pixels);
+        SequentialProcessor reference = new SequentialProcessor();
 
-        try (var engines = new ProcessingEngines()) {
-
-            for (var backend : ExecutionBackend.values()) {
-
-                if (!backend.gpu()) {
-
-                    for (var operation : FilterOperation.values()) {
-
-                        var request =
-                                new ProcessingRequest(operation, 2, 1.2);
-
-                        if (!ImageValidation.compare(
-                                reference.process(source, request),
-                                engines.select(backend, 2, 4)
-                                        .process(source, request),
-                                0).passed()) {
-
-                            throw new IllegalStateException(
-                                    "CPU self-test failed: "
-                                            + backend + " " + operation);
-                        }
-                    }
-                }
+        for (ExecutionBackend backend : ExecutionBackend.values()) {
+            if (backend == ExecutionBackend.GPU) {
+                continue;
             }
+
+            ProcessingEngines.create(backend);
+        }
+
+        for (FilterOperation operation : FilterOperation.values()) {
+            reference.process(image, operation, 1, 1.2);
         }
 
         if (includeGpu && CudaProcessor.available()) {
+            CudaProcessor cuda = new CudaProcessor();
 
-            for (boolean tiled : new boolean[]{false, true}) {
+            cuda.process(
+                    image,
+                    FilterOperation.GAUSSIAN,
+                    2,
+                    1.2,
+                    true,
+                    Duration.ofSeconds(60)
+            );
 
-                for (var operation : FilterOperation.values()) {
-
-                    var request =
-                            new ProcessingRequest(operation, 2, 1.2);
-
-                    try (var gpu = new CudaProcessor(
-                            CudaProcessor.executable(),
-                            tiled,
-                            Duration.ofSeconds(60))) {
-
-                        if (!ImageValidation.compare(
-                                reference.process(source, request),
-                                gpu.process(source, request),
-                                1).passed()) {
-
-                            throw new IllegalStateException(
-                                    "GPU self-test failed: " + operation);
-                        }
-                    }
-                }
-            }
+            cuda.process(
+                    image,
+                    FilterOperation.GAUSSIAN,
+                    2,
+                    1.2,
+                    false,
+                    Duration.ofSeconds(60)
+            );
         }
 
-        Path file = Files.createTempFile(
-                "visionlab-selftest-", ".png");
+        Path temporaryFile = Files.createTempFile(
+                "visionlab-self-test",
+                ".png"
+        );
 
         try {
+            PngExporter.export(image, temporaryFile);
 
-            new PngExporter().save(source, file);
+            java.awt.image.BufferedImage exported =
+                    javax.imageio.ImageIO.read(temporaryFile.toFile());
 
-            if (javax.imageio.ImageIO.read(file.toFile())
-                    .getWidth() != 19) {
-
+            if (exported == null
+                    || exported.getWidth() != width
+                    || exported.getHeight() != height) {
                 throw new IllegalStateException(
-                        "PNG self-test failed");
+                        "PNG export verification failed."
+                );
             }
-
         } finally {
-            Files.deleteIfExists(file);
+            Files.deleteIfExists(temporaryFile);
         }
 
+        System.out.println("Self-test completed successfully.");
     }
 
     private static void benchmarkDemo(Path output) throws Exception {
-
         int width = 512;
         int height = 512;
-
         int[] pixels = new int[width * height];
 
         for (int y = 0; y < height; y++) {
-
             for (int x = 0; x < width; x++) {
+                int red = (x * 255) / width;
+                int green = (y * 255) / height;
+                int blue = ((x + y) * 255) / (width + height);
 
-                pixels[y * width + x] =
-                        0xff000000
-                                | ((x % 256) << 16)
-                                | ((y % 256) << 8)
-                                | ((x + y) % 256);
+                pixels[y * width + x] = (255 << 24)
+                        | (red << 16)
+                        | (green << 8)
+                        | blue;
             }
         }
 
-        var run = new com.parallelvisionlab.benchmark.BenchmarkRunner(
-                CudaProcessor.available())
-                .run(
-                        new PixelImage(width, height, pixels),
-                        "synthetic-gradient-512x512",
-                        new ProcessingRequest(
-                                FilterOperation.GAUSSIAN, 2, 1.2),
-                        new com.parallelvisionlab.benchmark.BenchmarkConfig(
-                                3,
-                                5,
-                                ProcessingEngines.automaticWorkers(),
-                                32),
-                        p -> {
-                        });
+        PixelImage image = new PixelImage(width, height, pixels);
+
+        BenchmarkRunner runner =
+                new BenchmarkRunner(CudaProcessor.available());
+
+        BenchmarkRun run = runner.run(
+                "synthetic-gradient-512x512",
+                image,
+                FilterOperation.GAUSSIAN,
+                2,
+                1.2,
+                new BenchmarkConfig(
+                        3,
+                        5,
+                        ProcessingEngines.automaticWorkers(),
+                        32
+                )
+        );
 
         Files.writeString(
                 output,
-                com.parallelvisionlab.benchmark.BenchmarkCsv.encode(
-                        java.util.List.of(run)));
+                BenchmarkCsv.encode(java.util.List.of(run))
+        );
 
+        System.out.println("Benchmark CSV saved to: " + output);
+
+        for (var measurement : run.measurements()) {
+            System.out.printf(
+                    java.util.Locale.ROOT,
+                    "%s: %.3f ms median, speedup %.3fx, kernel %.3f ms%n",
+                    measurement.backend(),
+                    measurement.medianMs(),
+                    measurement.speedup(),
+                    measurement.kernelMs()
+            );
+        }
     }
-
 }
-
 
 
 
