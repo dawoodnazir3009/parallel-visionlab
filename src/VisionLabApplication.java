@@ -23,6 +23,13 @@ public final class VisionLabApplication extends Application {
         shell = new LabShell(stage);
 
         Scene scene = new Scene(shell, 1280, 840);
+
+        scene.getStylesheets().add(
+                getClass()
+                        .getResource("/com/parallelvisionlab/workspace.css")
+                        .toExternalForm()
+        );
     }
 }
+
 
