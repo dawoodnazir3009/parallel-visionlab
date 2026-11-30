@@ -21,7 +21,7 @@ public enum ExecutionBackend {
     }
 
     public boolean gpu() {
-        return false;
+        return this == CUDA_BASIC;
     }
 
 }
