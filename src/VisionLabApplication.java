@@ -1,0 +1,14 @@
+package com.parallelvisionlab;
+
+import javafx.application.Application;
+import javafx.scene.Scene;
+import javafx.stage.Stage;
+
+import com.parallelvisionlab.ui.LabShell;
+
+/**
+ * JavaFX entry point and owner of application resource cleanup.
+ */
+public final class VisionLabApplication extends Application {
+
+}
