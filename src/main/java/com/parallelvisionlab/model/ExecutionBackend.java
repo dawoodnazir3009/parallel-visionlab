@@ -1,4 +1,5 @@
 package com.parallelvisionlab.model;
 
+/** Available image processing execution backends. */
 public enum ExecutionBackend {
 }
