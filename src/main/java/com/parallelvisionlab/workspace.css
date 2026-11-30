@@ -1,0 +1,15 @@
+
+/* Parallel VisionLab dashboard */
+
+/* Main application theme */
+.root {
+    -fx-font-family: "Segoe UI";
+    -fx-font-size: 12px;
+    -fx-background-color: #0b101b;
+    -fx-base: #111a2a;
+    -fx-control-inner-background: #0d1626;
+    -fx-accent: #5793ff;
+    -fx-focus-color: #5793ff;
+    -fx-faint-focus-color: transparent;
+    -fx-text-background-color: #e2e8f0;
+}
