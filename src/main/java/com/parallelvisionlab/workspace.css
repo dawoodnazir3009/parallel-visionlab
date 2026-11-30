@@ -189,4 +189,42 @@
     -fx-text-fill: #cbd5e1;
 }
 
+/* General button styling */
+.button {
+    -fx-background-color: #1c2a40;
+    -fx-text-fill: #dce8f7;
+    -fx-border-color: #34435c;
+    -fx-border-radius: 7;
+    -fx-background-radius: 7;
+    -fx-padding: 9 13;
+    -fx-font-size: 11px;
+    -fx-font-weight: bold;
+    -fx-cursor: hand;
+}
+
+.button:hover {
+    -fx-background-color: #293d59;
+}
+
+.button:pressed {
+    -fx-background-color: #15243a;
+}
+
+/* Primary action buttons */
+.button.primary {
+    -fx-background-color: #326fe8;
+    -fx-border-color: #326fe8;
+    -fx-text-fill: white;
+}
+
+.button.primary:hover {
+    -fx-background-color: #4383ff;
+}
+
+.button.primary:pressed {
+    -fx-background-color: #2553b4;
+    -fx-text-fill: white;
+}
+
+
 
