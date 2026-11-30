@@ -19,5 +19,8 @@ public final class VisionLabApplication extends Application {
         com.parallelvisionlab.service.CpuLimits.applyProcessLimit();
 
         stage.setTitle("Parallel VisionLab");
+
+        shell = new LabShell(stage);
     }
 }
+
