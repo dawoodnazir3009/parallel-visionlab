@@ -7,6 +7,10 @@ import com.parallelvisionlab.service.*;
 import java.nio.file.*;
 import java.time.Duration;
 
+/**
+ * Plain launcher also supports a no-display
+ * packaged-runtime verification mode.
+ */
 public final class VisionLabLauncher {
 
     private VisionLabLauncher() {
@@ -15,6 +19,14 @@ public final class VisionLabLauncher {
     public static void main(String[] args) throws Exception {
 
         CpuLimits.applyProcessLimit();
+
+        if (args.length == 1 &&
+                (args[0].equals("--self-test") ||
+                 args[0].equals("--self-test-cpu"))) {
+
+            selfTest(!args[0].equals("--self-test-cpu"));
+            return;
+        }
 
     }
 
