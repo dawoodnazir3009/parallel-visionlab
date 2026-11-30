@@ -1,3 +1,4 @@
+
 package com.parallelvisionlab;
 
 import com.parallelvisionlab.engine.*;
@@ -76,6 +77,10 @@ public final class VisionLabLauncher {
                     }
                 }
             }
+        }
+
+        if (includeGpu && CudaProcessor.available()) {
+
         }
 
     }
