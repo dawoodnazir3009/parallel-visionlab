@@ -19,7 +19,6 @@
     -fx-text-fill: #e2e8f0;
 }
 
-/* Secondary and muted text */
 .muted {
     -fx-text-fill: #94a3b8;
     -fx-font-size: 11px;
@@ -32,13 +31,11 @@
     -fx-padding: 22 12;
 }
 
-/* Application brand */
 .brand {
     -fx-font-size: 14px;
     -fx-font-weight: bold;
 }
 
-/* Brand icon background */
 .brand-mark {
     -fx-background-color: #2563eb;
     -fx-background-radius: 8;
@@ -47,10 +44,31 @@
     -fx-text-fill: white;
 }
 
-/* Sidebar navigation section headings */
 .nav-section {
     -fx-padding: 19 10 8 10;
     -fx-font-size: 13px;
     -fx-font-weight: bold;
     -fx-text-fill: #dce5f4;
+}
+
+/* Navigation icons */
+.nav-icon {
+    -fx-fill: transparent;
+    -fx-stroke: #94a3b8;
+}
+
+.button.nav-button:hover .nav-icon {
+    -fx-stroke: #dce8f7;
+}
+
+.button.nav-button.active .nav-icon {
+    -fx-stroke: #a9cbff;
+}
+
+/* Sidebar footer */
+.sidebar-footer {
+    -fx-border-color: #263044 transparent transparent transparent;
+    -fx-padding: 16 8 0 8;
+    -fx-text-fill: #8090a8;
+    -fx-font-size: 10px;
 }
