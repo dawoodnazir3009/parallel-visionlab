@@ -126,3 +126,26 @@
 .tab-pane .tab .tab-label {
     -fx-text-fill: #dce8f7;
 }
+
+/* Expandable titled panes */
+.titled-pane > .title {
+    -fx-background-color: #111a2a;
+    -fx-padding: 9 12;
+}
+
+.titled-pane {
+    -fx-text-fill: #94a3b8;
+}
+
+.titled-pane > .content {
+    -fx-background-color: #111a2a;
+    -fx-border-color: #263247;
+    -fx-padding: 12;
+}
+
+/* Panel headings */
+.panel-title {
+    -fx-font-size: 12px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #dce5f4;
+}
