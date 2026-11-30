@@ -71,13 +71,12 @@
     -fx-font-size: 10px;
 }
 
-/* Main page heading */
+/* Page heading and scrolling */
 .page-title {
     -fx-font-size: 24px;
     -fx-font-weight: bold;
 }
 
-/* Scrollable page background */
 .page-scroll,
 .page-scroll > .viewport {
     -fx-background-color: #0b101b;
@@ -95,4 +94,35 @@
     -fx-background-radius: 11;
     -fx-border-radius: 11;
     -fx-padding: 13;
+}
+
+/* Live dashboard values */
+.live-value {
+    -fx-font-size: 19px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #a9cbff;
+}
+
+/* Metric numbers */
+.metric-value {
+    -fx-font-size: 25px;
+    -fx-font-weight: bold;
+}
+
+/* JavaFX tab pane */
+.tab-pane > .tab-header-area > .tab-header-background {
+    -fx-background-color: #111a2a;
+}
+
+.tab-pane .tab {
+    -fx-background-color: #1c2a40;
+    -fx-padding: 6 12;
+}
+
+.tab-pane .tab:selected {
+    -fx-background-color: #1e3356;
+}
+
+.tab-pane .tab .tab-label {
+    -fx-text-fill: #dce8f7;
 }
