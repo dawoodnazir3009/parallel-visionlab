@@ -295,5 +295,40 @@
     -fx-border-color: #5793ff;
 }
 
+/* Progress bars */
+.progress-bar {
+    -fx-pref-height: 7;
+    -fx-background-insets: 0;
+}
+
+.progress-bar > .track {
+    -fx-background-color: #263348;
+    -fx-background-radius: 20;
+    -fx-background-insets: 0;
+}
+
+.progress-bar > .bar {
+    -fx-background-color: #5793ff;
+    -fx-background-radius: 20;
+    -fx-background-insets: 0;
+    -fx-padding: 4;
+}
+
+/* Backend-specific progress colors */
+.progress-bar.backend-0 > .bar {
+    -fx-background-color: #64748b;
+}
+
+.progress-bar.backend-2 > .bar {
+    -fx-background-color: #34d399;
+}
+
+.progress-bar.backend-3 > .bar {
+    -fx-background-color: #a78bfa;
+}
+
+.progress-bar.backend-4 > .bar {
+    -fx-background-color: #c084fc;
+}
 
 
