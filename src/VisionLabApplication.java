@@ -1,3 +1,4 @@
+
 package com.parallelvisionlab;
 
 import javafx.application.Application;
@@ -16,5 +17,7 @@ public final class VisionLabApplication extends Application {
     @Override
     public void start(Stage stage) {
         com.parallelvisionlab.service.CpuLimits.applyProcessLimit();
+
+        stage.setTitle("Parallel VisionLab");
     }
 }
