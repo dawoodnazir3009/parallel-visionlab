@@ -15,4 +15,8 @@ public enum ExecutionBackend {
         this.label = label;
     }
 
+    public String toString() {
+        return name();
+    }
+
 }
