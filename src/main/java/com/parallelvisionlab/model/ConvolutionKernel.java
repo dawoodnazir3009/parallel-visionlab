@@ -30,4 +30,18 @@ public final class ConvolutionKernel {
         this.weights = weights.clone();
     }
 
+    public int size() {
+        return size;
+    }
+
+    public double weightAt(int x, int y) {
+        java.util.Objects.checkIndex(x, size);
+        java.util.Objects.checkIndex(y, size);
+        return weights[y * size + x];
+    }
+
+    public static ConvolutionKernel sharpen() {
+        return new ConvolutionKernel(3, new double[]{0, -1, 0, -1, 5, -1, 0, -1, 0});
+    }
+
 }
