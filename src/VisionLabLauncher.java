@@ -13,4 +13,7 @@ import java.time.Duration;
  */
 public final class VisionLabLauncher {
 
+    private VisionLabLauncher() {
+    }
+
 }
