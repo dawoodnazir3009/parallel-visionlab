@@ -4,6 +4,7 @@ package com.parallelvisionlab.model;
 public enum ExecutionBackend {
 
     SEQUENTIAL("Sequential Java"),
-    EXECUTOR("Java Multithreading");
+    EXECUTOR("Java Multithreading"),
+    FORK_JOIN("Java Fork/Join");
 
 }
