@@ -15,8 +15,9 @@ public enum ExecutionBackend {
         this.label = label;
     }
 
+    @Override
     public String toString() {
-        return name();
+        return label;
     }
 
 }
