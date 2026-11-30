@@ -9,4 +9,6 @@ public enum ExecutionBackend {
     CUDA_BASIC("CUDA GPU — Basic Kernel"),
     CUDA_TILED("CUDA GPU — Tiled Kernel");
 
+    private final String label;
+
 }
