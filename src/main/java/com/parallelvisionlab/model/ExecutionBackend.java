@@ -3,6 +3,7 @@ package com.parallelvisionlab.model;
 /** Available image processing execution backends. */
 public enum ExecutionBackend {
 
-    SEQUENTIAL("Sequential Java");
+    SEQUENTIAL("Sequential Java"),
+    EXECUTOR("Java Multithreading");
 
 }
