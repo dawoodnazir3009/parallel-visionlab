@@ -14,7 +14,7 @@
     -fx-text-background-color: #e2e8f0;
 }
 
-/* Default label appearance */
+/* Labels and secondary text */
 .label {
     -fx-text-fill: #e2e8f0;
 }
@@ -24,7 +24,7 @@
     -fx-font-size: 11px;
 }
 
-/* Dashboard sidebar */
+/* Sidebar and branding */
 .sidebar {
     -fx-background-color: #0e1523;
     -fx-border-color: transparent #263044 transparent transparent;
@@ -51,7 +51,6 @@
     -fx-text-fill: #dce5f4;
 }
 
-/* Navigation icons */
 .nav-icon {
     -fx-fill: transparent;
     -fx-stroke: #94a3b8;
@@ -65,10 +64,35 @@
     -fx-stroke: #a9cbff;
 }
 
-/* Sidebar footer */
 .sidebar-footer {
     -fx-border-color: #263044 transparent transparent transparent;
     -fx-padding: 16 8 0 8;
     -fx-text-fill: #8090a8;
     -fx-font-size: 10px;
+}
+
+/* Main page heading */
+.page-title {
+    -fx-font-size: 24px;
+    -fx-font-weight: bold;
+}
+
+/* Scrollable page background */
+.page-scroll,
+.page-scroll > .viewport {
+    -fx-background-color: #0b101b;
+}
+
+.page-scroll {
+    -fx-padding: 0;
+    -fx-background-insets: 0;
+}
+
+/* Dashboard panels */
+.panel {
+    -fx-background-color: #111a2a;
+    -fx-border-color: #263247;
+    -fx-background-radius: 11;
+    -fx-border-radius: 11;
+    -fx-padding: 13;
 }
