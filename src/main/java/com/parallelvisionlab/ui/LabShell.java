@@ -40,13 +40,11 @@ public final class LabShell extends BorderPane implements AutoCloseable {
     LabShell(Stage owner, LabSession session) {
         this.session = session;
 
-        // Create the sidebar.
         VBox sidebar = new VBox(7);
         sidebar.getStyleClass().add("sidebar");
         sidebar.setPrefWidth(246);
         sidebar.setMinWidth(246);
 
-        // Create the application branding.
         Label mark = UiCards.label("◈", "brand-mark");
 
         HBox brand = new HBox(
@@ -59,6 +57,30 @@ public final class LabShell extends BorderPane implements AutoCloseable {
         brand.setPadding(new Insets(0, 0, 18, 0));
 
         sidebar.getChildren().add(brand);
+
+        String previousGroup = "";
+
+        for (LabPage page : LabPage.values()) {
+
+            if (!previousGroup.equals(page.group)) {
+                Label group = UiCards.label(page.group, "nav-section");
+                group.setMaxWidth(Double.MAX_VALUE);
+                sidebar.getChildren().add(group);
+
+                previousGroup = page.group;
+            }
+
+            Button link = new Button(page.title);
+            link.getStyleClass().add("nav-button");
+            link.setGraphic(NavigationIcon.create(page));
+            link.setGraphicTextGap(10);
+            link.setMaxWidth(Double.MAX_VALUE);
+            link.setOnAction(event -> navigate(page));
+
+            links.put(page, link);
+            sidebar.getChildren().add(link);
+        }
     }
 }
+
 
