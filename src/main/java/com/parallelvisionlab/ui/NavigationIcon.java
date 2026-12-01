@@ -39,6 +39,11 @@ final class NavigationIcon {
 
         StackPane graphic = new StackPane(icon);
 
+        graphic.setMinSize(20, 20);
+        graphic.setPrefSize(20, 20);
+        graphic.setMaxSize(20, 20);
+        graphic.setMouseTransparent(true);
+
         return graphic;
     }
 
