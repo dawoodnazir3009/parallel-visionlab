@@ -104,6 +104,7 @@ public final class LabShell extends BorderPane implements AutoCloseable {
 
         setCenter(scroll);
 
+        // Register all application pages for navigation.
         pages.put(LabPage.WORKSPACE, new WorkspaceView(owner, session));
         pages.put(LabPage.BENCHMARK, new MeasuredBenchmarkView(session));
         pages.put(LabPage.MONITOR, new MonitorView());
@@ -160,3 +161,4 @@ public final class LabShell extends BorderPane implements AutoCloseable {
         ((MonitorView) pages.get(LabPage.MONITOR)).close();
     }
 }
+
