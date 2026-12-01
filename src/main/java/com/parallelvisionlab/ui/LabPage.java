@@ -19,5 +19,9 @@ enum LabPage {
     final String subtitle;
     final String group;
 
+    LabPage(String title, String subtitle, String group) {
+
+    }
+
 }
 
