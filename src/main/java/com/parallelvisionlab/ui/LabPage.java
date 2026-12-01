@@ -3,6 +3,8 @@ package com.parallelvisionlab.ui;
 
 enum LabPage {
 
-    OVERVIEW("Overview", "Your parallel image processing command center", "Workspace");
+    OVERVIEW("Overview", "Your parallel image processing command center", "Workspace"),
+
+    WORKSPACE("Image Workspace", "Load images and configure your next processing experiment", "Workspace");
 
 }
