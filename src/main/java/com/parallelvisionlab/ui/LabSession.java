@@ -7,3 +7,5 @@ import com.parallelvisionlab.benchmark.BenchmarkConfig;
 import com.parallelvisionlab.benchmark.BenchmarkPreferences;
 
 import java.nio.file.Path;
+
+import javafx.beans.property.*;
