@@ -12,4 +12,9 @@ final class NavigationIcon {
 
     private NavigationIcon() { }
 
+    static StackPane create(LabPage page) {
+
+        return null;
+    }
+
 }
