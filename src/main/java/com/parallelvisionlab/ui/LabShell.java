@@ -81,7 +81,6 @@ public final class LabShell extends BorderPane implements AutoCloseable {
             sidebar.getChildren().add(link);
         }
 
-        // Add sidebar footer.
         Region spacer = new Region();
         VBox.setVgrow(spacer, Priority.ALWAYS);
 
@@ -95,10 +94,8 @@ public final class LabShell extends BorderPane implements AutoCloseable {
                 )
         );
 
-        // Set the sidebar on the left.
         setLeft(sidebar);
 
-        // Configure the main content area.
         content.setPadding(new Insets(18));
 
         scroll.setFitToWidth(true);
@@ -106,7 +103,11 @@ public final class LabShell extends BorderPane implements AutoCloseable {
         scroll.getStyleClass().add("page-scroll");
 
         setCenter(scroll);
+
+        // Register the workspace, benchmark and monitor pages.
+        pages.put(LabPage.WORKSPACE, new WorkspaceView(owner, session));
+        pages.put(LabPage.BENCHMARK, new MeasuredBenchmarkView(session));
+        pages.put(LabPage.MONITOR, new MonitorView());
     }
 }
-
 
