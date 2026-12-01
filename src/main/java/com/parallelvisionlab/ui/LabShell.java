@@ -154,10 +154,11 @@ public final class LabShell extends BorderPane implements AutoCloseable {
     }
 
     /**
-     * Closes resources used by the application pages.
+     * Releases resources owned by the lab pages when the shell closes.
      */
     @Override
     public void close() {
+        // Close each page that owns resources or background activity.
         ((WorkspaceView) pages.get(LabPage.WORKSPACE)).close();
         ((MeasuredBenchmarkView) pages.get(LabPage.BENCHMARK)).close();
         ((HistoryView) pages.get(LabPage.HISTORY)).close();
