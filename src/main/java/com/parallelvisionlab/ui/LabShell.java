@@ -104,7 +104,6 @@ public final class LabShell extends BorderPane implements AutoCloseable {
 
         setCenter(scroll);
 
-        // Register all application pages.
         pages.put(LabPage.WORKSPACE, new WorkspaceView(owner, session));
         pages.put(LabPage.BENCHMARK, new MeasuredBenchmarkView(session));
         pages.put(LabPage.MONITOR, new MonitorView());
@@ -112,8 +111,31 @@ public final class LabShell extends BorderPane implements AutoCloseable {
         pages.put(LabPage.SETTINGS, new SettingsView(session));
         pages.put(LabPage.OVERVIEW, new OverviewView(this::navigate, session));
 
-        // Open the Overview page when the application starts.
         navigate(LabPage.OVERVIEW);
     }
-}
 
+    /**
+     * Changes the currently displayed page.
+     */
+    private void navigate(LabPage page) {
+
+        title.setText(page.title);
+        subtitle.setText(page.subtitle);
+
+        Label badge = UiCards.label("LAB READY", "status-pill");
+
+        Region spacer = new Region();
+        HBox.setHgrow(spacer, Priority.ALWAYS);
+
+        HBox header = new HBox(
+                12,
+                new VBox(6, title, subtitle),
+                spacer,
+                badge
+        );
+
+        header.setAlignment(Pos.CENTER_LEFT);
+
+        content.getChildren().setAll(header, pages.get(page));
+    }
+}
