@@ -10,3 +10,10 @@ import java.nio.file.Path;
 
 import javafx.beans.property.*;
 import javafx.collections.*;
+
+/**
+ * Shared UI state; properties are updated only on the JavaFX thread.
+ */
+final class LabSession {
+
+}
