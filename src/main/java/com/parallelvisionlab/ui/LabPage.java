@@ -11,6 +11,8 @@ enum LabPage {
 
     MONITOR("Live Hardware Monitor", "Runtime resources and backend availability", "Performance"),
 
-    HISTORY("Experiment History", "Review experiment records and export sample data", "Performance");
+    HISTORY("Experiment History", "Review experiment records and export sample data", "Performance"),
+
+    SETTINGS("Settings", "Runtime information and benchmark preferences", "System");
 
 }
