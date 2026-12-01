@@ -1,8 +1,5 @@
 package com.parallelvisionlab.ui;
 
-/**
- * Defines the available pages and their navigation information.
- */
 enum LabPage {
 
     OVERVIEW("Overview", "Your parallel image processing command center", "Workspace"),
@@ -21,14 +18,9 @@ enum LabPage {
     final String subtitle;
     final String group;
 
-    /**
-     * Initializes the display title, description, and navigation group.
-     */
     LabPage(String title, String subtitle, String group) {
         this.title = title;
         this.subtitle = subtitle;
         this.group = group;
     }
-
 }
-
