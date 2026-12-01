@@ -21,6 +21,7 @@ enum LabPage {
 
     LabPage(String title, String subtitle, String group) {
         this.title = title;
+        this.subtitle = subtitle;
     }
 
 }
