@@ -16,6 +16,7 @@ import javafx.stage.Stage;
  */
 public final class LabShell extends BorderPane implements AutoCloseable {
 
+    // Page navigation and UI state.
     private final EnumMap<LabPage, Node> pages = new EnumMap<>(LabPage.class);
     private final EnumMap<LabPage, Button> links = new EnumMap<>(LabPage.class);
 
@@ -40,6 +41,7 @@ public final class LabShell extends BorderPane implements AutoCloseable {
     LabShell(Stage owner, LabSession session) {
         this.session = session;
 
+        // Build the sidebar and application branding.
         VBox sidebar = new VBox(7);
         sidebar.getStyleClass().add("sidebar");
         sidebar.setPrefWidth(246);
@@ -96,6 +98,7 @@ public final class LabShell extends BorderPane implements AutoCloseable {
 
         setLeft(sidebar);
 
+        // Configure the main content area.
         content.setPadding(new Insets(18));
 
         scroll.setFitToWidth(true);
@@ -165,5 +168,6 @@ public final class LabShell extends BorderPane implements AutoCloseable {
         ((MonitorView) pages.get(LabPage.MONITOR)).close();
     }
 }
+
 
 
