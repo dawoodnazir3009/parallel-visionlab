@@ -17,6 +17,7 @@ enum LabPage {
 
     final String title;
     final String subtitle;
+    final String group;
 
 }
 
