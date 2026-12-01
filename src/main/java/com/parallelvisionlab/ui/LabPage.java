@@ -1,4 +1,3 @@
-
 package com.parallelvisionlab.ui;
 
 /**
@@ -22,6 +21,9 @@ enum LabPage {
     final String subtitle;
     final String group;
 
+    /**
+     * Initializes the display title, description, and navigation group.
+     */
     LabPage(String title, String subtitle, String group) {
         this.title = title;
         this.subtitle = subtitle;
@@ -29,5 +31,4 @@ enum LabPage {
     }
 
 }
-
 
