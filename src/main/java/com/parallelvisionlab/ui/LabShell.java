@@ -138,7 +138,6 @@ public final class LabShell extends BorderPane implements AutoCloseable {
 
         content.getChildren().setAll(header, pages.get(page));
 
-        // Update the active sidebar navigation button.
         links.forEach((key, button) -> {
             button.getStyleClass().remove("active");
 
@@ -147,7 +146,17 @@ public final class LabShell extends BorderPane implements AutoCloseable {
             }
         });
 
-        // Reset the scroll position after navigation.
         scroll.setVvalue(0);
+    }
+
+    /**
+     * Closes resources used by the application pages.
+     */
+    @Override
+    public void close() {
+        ((WorkspaceView) pages.get(LabPage.WORKSPACE)).close();
+        ((MeasuredBenchmarkView) pages.get(LabPage.BENCHMARK)).close();
+        ((HistoryView) pages.get(LabPage.HISTORY)).close();
+        ((MonitorView) pages.get(LabPage.MONITOR)).close();
     }
 }
