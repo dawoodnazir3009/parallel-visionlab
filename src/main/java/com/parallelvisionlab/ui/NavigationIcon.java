@@ -37,7 +37,9 @@ final class NavigationIcon {
         icon.setStrokeLineCap(StrokeLineCap.ROUND);
         icon.setStrokeLineJoin(StrokeLineJoin.ROUND);
 
-        return null;
+        StackPane graphic = new StackPane(icon);
+
+        return graphic;
     }
 
 }
