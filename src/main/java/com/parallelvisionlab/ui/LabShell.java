@@ -80,6 +80,32 @@ public final class LabShell extends BorderPane implements AutoCloseable {
             links.put(page, link);
             sidebar.getChildren().add(link);
         }
+
+        // Add sidebar footer.
+        Region spacer = new Region();
+        VBox.setVgrow(spacer, Priority.ALWAYS);
+
+        sidebar.getChildren().addAll(
+                spacer,
+                UiCards.label(
+                        "3 CPU + optional CUDA backends\n"
+                                + "v0.3 · JavaFX desktop\n"
+                                + "Validated measured benchmarks",
+                        "sidebar-footer"
+                )
+        );
+
+        // Set the sidebar on the left.
+        setLeft(sidebar);
+
+        // Configure the main content area.
+        content.setPadding(new Insets(18));
+
+        scroll.setFitToWidth(true);
+        scroll.setHbarPolicy(ScrollPane.ScrollBarPolicy.NEVER);
+        scroll.getStyleClass().add("page-scroll");
+
+        setCenter(scroll);
     }
 }
 
