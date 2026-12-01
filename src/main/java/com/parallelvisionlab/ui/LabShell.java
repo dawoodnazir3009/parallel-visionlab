@@ -39,6 +39,26 @@ public final class LabShell extends BorderPane implements AutoCloseable {
      */
     LabShell(Stage owner, LabSession session) {
         this.session = session;
+
+        // Create the sidebar.
+        VBox sidebar = new VBox(7);
+        sidebar.getStyleClass().add("sidebar");
+        sidebar.setPrefWidth(246);
+        sidebar.setMinWidth(246);
+
+        // Create the application branding.
+        Label mark = UiCards.label("◈", "brand-mark");
+
+        HBox brand = new HBox(
+                9,
+                mark,
+                UiCards.label("Parallel VisionLab", "brand")
+        );
+
+        brand.setAlignment(Pos.CENTER_LEFT);
+        brand.setPadding(new Insets(0, 0, 18, 0));
+
+        sidebar.getChildren().add(brand);
     }
 }
 
