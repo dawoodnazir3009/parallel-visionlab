@@ -21,5 +21,6 @@ final class LabSession {
     final ObjectProperty<ProcessingRequest> request = new SimpleObjectProperty<>(
             new ProcessingRequest(FilterOperation.GRAYSCALE, 2, 1.2)
     );
+    final BooleanProperty busy = new SimpleBooleanProperty();
 
 }
