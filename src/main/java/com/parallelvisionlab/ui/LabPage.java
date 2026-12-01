@@ -1,6 +1,9 @@
 
 package com.parallelvisionlab.ui;
 
+/**
+ * Defines the available pages and their navigation information.
+ */
 enum LabPage {
 
     OVERVIEW("Overview", "Your parallel image processing command center", "Workspace"),
@@ -26,4 +29,5 @@ enum LabPage {
     }
 
 }
+
 
