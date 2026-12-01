@@ -14,6 +14,8 @@ final class NavigationIcon {
 
     static StackPane create(LabPage page) {
 
+        SVGPath icon = new SVGPath();
+
         return null;
     }
 
