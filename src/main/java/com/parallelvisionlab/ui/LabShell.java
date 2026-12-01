@@ -137,5 +137,17 @@ public final class LabShell extends BorderPane implements AutoCloseable {
         header.setAlignment(Pos.CENTER_LEFT);
 
         content.getChildren().setAll(header, pages.get(page));
+
+        // Update the active sidebar navigation button.
+        links.forEach((key, button) -> {
+            button.getStyleClass().remove("active");
+
+            if (key == page) {
+                button.getStyleClass().add("active");
+            }
+        });
+
+        // Reset the scroll position after navigation.
+        scroll.setVvalue(0);
     }
 }
