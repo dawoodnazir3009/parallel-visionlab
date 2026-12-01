@@ -140,6 +140,7 @@ public final class LabShell extends BorderPane implements AutoCloseable {
 
         content.getChildren().setAll(header, pages.get(page));
 
+        // Highlight the selected page in the sidebar.
         links.forEach((key, button) -> {
             button.getStyleClass().remove("active");
 
@@ -148,6 +149,7 @@ public final class LabShell extends BorderPane implements AutoCloseable {
             }
         });
 
+        // Return the content area to the top after navigation.
         scroll.setVvalue(0);
     }
 
@@ -162,4 +164,5 @@ public final class LabShell extends BorderPane implements AutoCloseable {
         ((MonitorView) pages.get(LabPage.MONITOR)).close();
     }
 }
+
 
