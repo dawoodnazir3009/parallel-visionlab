@@ -10,4 +10,6 @@ import javafx.scene.shape.StrokeLineJoin;
  */
 final class NavigationIcon {
 
+    private NavigationIcon() { }
+
 }
