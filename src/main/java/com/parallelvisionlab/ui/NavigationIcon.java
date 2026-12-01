@@ -34,6 +34,7 @@ final class NavigationIcon {
 
         icon.getStyleClass().add("nav-icon");
         icon.setStrokeWidth(1.4);
+        icon.setStrokeLineCap(StrokeLineCap.ROUND);
 
         return null;
     }
