@@ -128,6 +128,7 @@ public final class LabShell extends BorderPane implements AutoCloseable {
         Region spacer = new Region();
         HBox.setHgrow(spacer, Priority.ALWAYS);
 
+        // Build the header displayed above the selected page.
         HBox header = new HBox(
                 12,
                 new VBox(6, title, subtitle),
