@@ -20,7 +20,7 @@ enum LabPage {
     final String group;
 
     LabPage(String title, String subtitle, String group) {
-
+        this.title = title;
     }
 
 }
