@@ -9,6 +9,8 @@ enum LabPage {
 
     BENCHMARK("Benchmark Lab", "Compare execution time, speedup and throughput", "Workspace"),
 
-    MONITOR("Live Hardware Monitor", "Runtime resources and backend availability", "Performance");
+    MONITOR("Live Hardware Monitor", "Runtime resources and backend availability", "Performance"),
+
+    HISTORY("Experiment History", "Review experiment records and export sample data", "Performance");
 
 }
