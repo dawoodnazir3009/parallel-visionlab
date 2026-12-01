@@ -17,5 +17,6 @@ import javafx.collections.*;
 final class LabSession {
 
     final ObjectProperty<PixelImage> input = new SimpleObjectProperty<>();
+    final StringProperty sourceName = new SimpleStringProperty("image");
 
 }
