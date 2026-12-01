@@ -7,6 +7,8 @@ enum LabPage {
 
     WORKSPACE("Image Workspace", "Load images and configure your next processing experiment", "Workspace"),
 
-    BENCHMARK("Benchmark Lab", "Compare execution time, speedup and throughput", "Workspace");
+    BENCHMARK("Benchmark Lab", "Compare execution time, speedup and throughput", "Workspace"),
+
+    MONITOR("Live Hardware Monitor", "Runtime resources and backend availability", "Performance");
 
 }
