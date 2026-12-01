@@ -22,5 +22,6 @@ final class LabSession {
             new ProcessingRequest(FilterOperation.GRAYSCALE, 2, 1.2)
     );
     final BooleanProperty busy = new SimpleBooleanProperty();
+    final ObservableList<BenchmarkRun> history = FXCollections.observableArrayList();
 
 }
