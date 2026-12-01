@@ -9,3 +9,4 @@ import com.parallelvisionlab.benchmark.BenchmarkPreferences;
 import java.nio.file.Path;
 
 import javafx.beans.property.*;
+import javafx.collections.*;
