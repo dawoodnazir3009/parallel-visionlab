@@ -18,5 +18,8 @@ final class LabSession {
 
     final ObjectProperty<PixelImage> input = new SimpleObjectProperty<>();
     final StringProperty sourceName = new SimpleStringProperty("image");
+    final ObjectProperty<ProcessingRequest> request = new SimpleObjectProperty<>(
+            new ProcessingRequest(FilterOperation.GRAYSCALE, 2, 1.2)
+    );
 
 }
