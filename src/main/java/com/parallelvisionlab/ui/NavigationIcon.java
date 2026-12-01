@@ -32,6 +32,8 @@ final class NavigationIcon {
 
         });
 
+        icon.getStyleClass().add("nav-icon");
+
         return null;
     }
 
