@@ -15,4 +15,6 @@ enum LabPage {
 
     SETTINGS("Settings", "Runtime information and benchmark preferences", "System");
 
+    final String title;
+
 }
