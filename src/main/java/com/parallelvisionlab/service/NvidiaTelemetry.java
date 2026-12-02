@@ -36,6 +36,8 @@ public final class NvidiaTelemetry {
         catch(InterruptedException exception){Thread.currentThread().interrupt();return Optional.empty();}
         finally{if(process!=null&&process.isAlive())process.destroyForcibly();}
     }
-    
+    static Snapshot parse(String text) 
+    {
+        
 }
 
