@@ -24,6 +24,8 @@ final class ImagePreviewPane extends VBox {
         zoom.disableProperty().bind(fit.selectedProperty());
         zoom.setAccessibleText("Preview zoom percentage");
 
+        Label percent = UiCards.label("100%", "muted");
+
     }
 
 }
