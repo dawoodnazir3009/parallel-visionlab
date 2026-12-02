@@ -2,10 +2,16 @@
 package com.parallelvisionlab.ui;
 
 import javafx.beans.binding.Bindings;
+
 import javafx.geometry.Pos;
+
 import javafx.scene.control.*;
+
 import javafx.scene.image.ImageView;
+
 import javafx.scene.layout.*;
+
+/** Fit or inspect actual image pixels with scrollable 25-200% zoom. */
 
 final class ImagePreviewPane extends VBox {
 
@@ -40,6 +46,30 @@ final class ImagePreviewPane extends VBox {
 
         scroll.fitToWidthProperty().bind(fit.selectedProperty());
         scroll.fitToHeightProperty().bind(fit.selectedProperty());
+
+        image.fitWidthProperty().bind(Bindings.createDoubleBinding(
+                () -> image.getImage() == null ? 0 :
+                        (fit.isSelected()
+                                ? Math.max(1, scroll.getViewportBounds().getWidth() - 40)
+                                : image.getImage().getWidth() * zoom.getValue() / 100),
+                fit.selectedProperty(),
+                scroll.viewportBoundsProperty(),
+                image.imageProperty(),
+                zoom.valueProperty()
+        ));
+
+        image.fitHeightProperty().bind(Bindings.createDoubleBinding(
+                () -> image.getImage() == null ? 0 :
+                        (fit.isSelected()
+                                ? Math.max(1, scroll.getViewportBounds().getHeight() - 40)
+                                : image.getImage().getHeight() * zoom.getValue() / 100),
+                fit.selectedProperty(),
+                scroll.viewportBoundsProperty(),
+                image.imageProperty(),
+                zoom.valueProperty()
+        ));
+
+        getChildren().addAll(new HBox(10, fit, zoom, percent), scroll);
 
     }
 
