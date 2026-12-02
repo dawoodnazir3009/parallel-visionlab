@@ -5,6 +5,9 @@ import javafx.scene.Node;
 import javafx.scene.control.Label;
 import javafx.scene.layout.*;
 
+/**
+ * Shared dashboard building blocks with shrinkable, equal-width columns.
+ */
 final class UiCards {
 
     private UiCards() { }
@@ -35,6 +38,9 @@ final class UiCards {
         row.setHgap(14);
 
         // Percentage columns give wrapping labels their actual available width.
+        // A preferred width of one pixel makes JavaFX measure entire cards as
+        // extremely tall columns of wrapped text, even in a wide window.
+
         for (int index = 0; index < children.length; index++) {
 
             ColumnConstraints column = new ColumnConstraints();
