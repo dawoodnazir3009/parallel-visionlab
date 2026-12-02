@@ -28,10 +28,12 @@ final class ImagePreviewPane extends VBox {
         percent.textProperty().bind(zoom.valueProperty().asString("%.0f%%"));
 
         StackPane canvas = new StackPane(empty, image);
+        canvas.getStyleClass().add("canvas");
 
     }
 
 }
+
 
 
 
