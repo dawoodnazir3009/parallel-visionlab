@@ -46,6 +46,10 @@ final class UiCards {
             Node node = children[index];
             row.add(node, index, 0);
             GridPane.setValignment(node, javafx.geometry.VPos.TOP);
+
+            if (node instanceof Region region) {
+                region.setMinWidth(0);
+            }
         }
 
         return row;
