@@ -49,6 +49,7 @@ final class UiCards {
 
             if (node instanceof Region region) {
                 region.setMinWidth(0);
+                region.setMaxWidth(Double.MAX_VALUE);
             }
         }
 
@@ -56,4 +57,5 @@ final class UiCards {
     }
 
 }
+
 
