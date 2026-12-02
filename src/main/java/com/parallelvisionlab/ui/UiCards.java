@@ -56,6 +56,11 @@ final class UiCards {
         return row;
     }
 
+    static VBox metric(String title, String value, String note) {
+
+        return panel(title, label(value, "metric-value"), label(note, "muted"));
+    }
+
 }
 
 
