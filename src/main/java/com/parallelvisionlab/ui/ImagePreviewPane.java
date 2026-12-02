@@ -27,9 +27,12 @@ final class ImagePreviewPane extends VBox {
         Label percent = UiCards.label("100%", "muted");
         percent.textProperty().bind(zoom.valueProperty().asString("%.0f%%"));
 
+        StackPane canvas = new StackPane(empty, image);
+
     }
 
 }
+
 
 
 
