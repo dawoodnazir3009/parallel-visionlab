@@ -13,6 +13,10 @@ final class ImagePreviewPane extends VBox {
 
         super(10);
 
+        CheckBox fit = new CheckBox("Fit to window");
+        fit.setSelected(true);
+        fit.setId("preview-fit");
+
     }
 
 }
