@@ -42,6 +42,10 @@ final class UiCards {
             column.setFillWidth(true);
 
             row.getColumnConstraints().add(column);
+
+            Node node = children[index];
+            row.add(node, index, 0);
+            GridPane.setValignment(node, javafx.geometry.VPos.TOP);
         }
 
         return row;
