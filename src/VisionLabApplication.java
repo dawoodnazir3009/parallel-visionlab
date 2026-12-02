@@ -10,7 +10,8 @@ import com.parallelvisionlab.ui.LabShell;
 /**
  * JavaFX entry point and owner of application resource cleanup.
  */
-public final class VisionLabApplication extends Application {
+public final class VisionLabApplication extends Application 
+{
 
     private LabShell shell;
 
