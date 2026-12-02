@@ -39,6 +39,7 @@ final class UiCards {
 
             ColumnConstraints column = new ColumnConstraints();
             column.setPercentWidth(100.0 / children.length);
+            column.setFillWidth(true);
 
             row.getColumnConstraints().add(column);
         }
@@ -47,3 +48,4 @@ final class UiCards {
     }
 
 }
+
