@@ -29,6 +29,7 @@ final class ImagePreviewPane extends VBox {
 
         StackPane canvas = new StackPane(empty, image);
         canvas.getStyleClass().add("canvas");
+        canvas.setMinSize(0, 0);
 
     }
 
