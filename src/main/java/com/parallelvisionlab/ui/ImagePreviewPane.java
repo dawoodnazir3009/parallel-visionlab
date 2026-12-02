@@ -36,6 +36,7 @@ final class ImagePreviewPane extends VBox {
         scroll.getStyleClass().add("page-scroll");
         scroll.setPrefHeight(270);
         scroll.setMinHeight(225);
+        scroll.setPannable(true);
 
     }
 
