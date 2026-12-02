@@ -45,6 +45,15 @@ public final class NvidiaTelemetry {
             throw new IllegalArgumentException("Invalid GPU values");
         return new Snapshot(fields[0].trim(),load,used,total,power,temperature);
     }
-    
+    private static double number(String text) 
+    {
+        String value=text.trim();
+        if(value.equals("N/A")||value.equals("[N/A]")||value.contains("Not Supported"))
+            return Double.NaN;
+        double parsed=Double.parseDouble(value);
+        if(!Double.isFinite(parsed))
+            throw new IllegalArgumentException("Invalid telemetry number");
+        return parsed;
+    }
 }
 
