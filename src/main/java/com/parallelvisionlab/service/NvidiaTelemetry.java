@@ -38,6 +38,7 @@ public final class NvidiaTelemetry {
     }
     static Snapshot parse(String text) 
     {
+        String[] fields=text.split(",",-1);if(fields.length!=6||fields[0].isBlank())throw new IllegalArgumentException("Invalid GPU telemetry");
         
 }
 
