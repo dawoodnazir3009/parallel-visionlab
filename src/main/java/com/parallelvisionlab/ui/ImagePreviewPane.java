@@ -38,9 +38,13 @@ final class ImagePreviewPane extends VBox {
         scroll.setMinHeight(225);
         scroll.setPannable(true);
 
+        scroll.fitToWidthProperty().bind(fit.selectedProperty());
+        scroll.fitToHeightProperty().bind(fit.selectedProperty());
+
     }
 
 }
+
 
 
 
