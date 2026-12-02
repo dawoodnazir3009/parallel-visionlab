@@ -22,9 +22,11 @@ final class ImagePreviewPane extends VBox {
         zoom.setId("preview-zoom");
 
         zoom.disableProperty().bind(fit.selectedProperty());
+        zoom.setAccessibleText("Preview zoom percentage");
 
     }
 
 }
+
 
 
