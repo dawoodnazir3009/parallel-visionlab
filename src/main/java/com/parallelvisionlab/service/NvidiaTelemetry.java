@@ -38,7 +38,13 @@ public final class NvidiaTelemetry {
     }
     static Snapshot parse(String text) 
     {
-        String[] fields=text.split(",",-1);if(fields.length!=6||fields[0].isBlank())throw new IllegalArgumentException("Invalid GPU telemetry");
-        
+        String[] fields=text.split(",",-1);
+        if(fields.length!=6||fields[0].isBlank())throw new IllegalArgumentException("Invalid GPU telemetry");
+        double load=number(fields[1]),used=number(fields[2]),total=number(fields[3]),power=number(fields[4]),temperature=number(fields[5]);
+        if((Double.isFinite(load)&&(load<0||load>100))||(Double.isFinite(used)&&used<0)||(Double.isFinite(total)&&total<=0))
+            throw new IllegalArgumentException("Invalid GPU values");
+        return new Snapshot(fields[0].trim(),load,used,total,power,temperature);
+    }
+    
 }
 
