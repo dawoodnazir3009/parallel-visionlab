@@ -61,6 +61,13 @@ final class UiCards {
         return panel(title, label(value, "metric-value"), label(note, "muted"));
     }
 
+    static VBox empty(String title, String description) {
+
+        VBox box = new VBox(10, label(title, "empty-title"), label(description, "muted"));
+
+        return box;
+    }
+
 }
 
 
