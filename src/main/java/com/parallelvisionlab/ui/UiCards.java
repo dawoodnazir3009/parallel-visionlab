@@ -64,10 +64,12 @@ final class UiCards {
     static VBox empty(String title, String description) {
 
         VBox box = new VBox(10, label(title, "empty-title"), label(description, "muted"));
+        box.getStyleClass().add("empty-state");
 
         return box;
     }
 
 }
+
 
 
