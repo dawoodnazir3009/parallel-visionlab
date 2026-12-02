@@ -34,6 +34,15 @@ final class UiCards {
         GridPane row = new GridPane();
         row.setHgap(14);
 
+        // Percentage columns give wrapping labels their actual available width.
+        for (int index = 0; index < children.length; index++) {
+
+            ColumnConstraints column = new ColumnConstraints();
+            column.setPercentWidth(100.0 / children.length);
+
+            row.getColumnConstraints().add(column);
+        }
+
         return row;
     }
 
