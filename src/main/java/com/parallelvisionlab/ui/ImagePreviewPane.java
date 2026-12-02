@@ -17,6 +17,10 @@ final class ImagePreviewPane extends VBox {
         fit.setSelected(true);
         fit.setId("preview-fit");
 
+        Slider zoom = new Slider(25, 200, 100);
+        zoom.setPrefWidth(130);
+        zoom.setId("preview-zoom");
+
     }
 
 }
