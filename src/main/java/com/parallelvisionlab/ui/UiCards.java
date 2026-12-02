@@ -18,4 +18,15 @@ final class UiCards {
         return label;
     }
 
+    static VBox panel(String title, Node... children) {
+
+        VBox box = new VBox(10);
+        box.getStyleClass().add("panel");
+        box.setMinWidth(0);
+        box.getChildren().add(label(title, "panel-title"));
+        box.getChildren().addAll(children);
+
+        return box;
+    }
+
 }
