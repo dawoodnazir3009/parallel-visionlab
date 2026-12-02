@@ -29,4 +29,12 @@ final class UiCards {
         return box;
     }
 
+    static GridPane columns(Node... children) {
+
+        GridPane row = new GridPane();
+        row.setHgap(14);
+
+        return row;
+    }
+
 }
