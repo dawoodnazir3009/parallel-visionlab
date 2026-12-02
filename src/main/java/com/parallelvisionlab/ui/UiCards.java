@@ -66,11 +66,13 @@ final class UiCards {
         VBox box = new VBox(10, label(title, "empty-title"), label(description, "muted"));
         box.getStyleClass().add("empty-state");
         box.setAlignment(javafx.geometry.Pos.CENTER);
+        box.setMinHeight(120);
 
         return box;
     }
 
 }
+
 
 
 
