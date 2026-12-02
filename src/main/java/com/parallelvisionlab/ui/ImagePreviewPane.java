@@ -21,7 +21,10 @@ final class ImagePreviewPane extends VBox {
         zoom.setPrefWidth(130);
         zoom.setId("preview-zoom");
 
+        zoom.disableProperty().bind(fit.selectedProperty());
+
     }
 
 }
+
 
