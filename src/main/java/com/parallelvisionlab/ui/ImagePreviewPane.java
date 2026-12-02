@@ -32,6 +32,9 @@ final class ImagePreviewPane extends VBox {
         canvas.setMinSize(0, 0);
         canvas.setAlignment(Pos.CENTER);
 
+        ScrollPane scroll = new ScrollPane(canvas);
+        scroll.getStyleClass().add("page-scroll");
+
     }
 
 }
