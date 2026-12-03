@@ -162,6 +162,15 @@ final class MeasuredBenchmarkView extends VBox implements AutoCloseable {
                 finish(cancel);
                 status.setText("Cancelled; no partial experiment recorded.");
             });
+
+            Task<BenchmarkRun> task = active;
+
+            Thread thread = new Thread(() -> {
+                task.run();
+            }, "visionlab-benchmark");
+
+            thread.setDaemon(true);
+            thread.start();
         });
     }
 
