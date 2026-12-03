@@ -154,6 +154,24 @@ public final class WorkspaceView extends BorderPane implements AutoCloseable {
         threads.setId("worker-threads");
 
         threads.setDisable(true);
+
+        process.getStyleClass().add("primary");
+
+        process.setDisable(true);
+
+        process.setTooltip(new Tooltip("Apply the selected filter and backend to the original image."));
+
+        activity.setPrefSize(22, 22);
+
+        activity.setMaxSize(22, 22);
+
+        activity.setAccessibleText("Image operation in progress");
+
+        activity.setVisible(false);
+
+        activity.setManaged(false);
+
+        cancel.setDisable(true);
     }
 
 }
