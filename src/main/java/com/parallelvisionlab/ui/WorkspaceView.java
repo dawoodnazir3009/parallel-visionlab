@@ -27,6 +27,12 @@ public final class WorkspaceView extends BorderPane implements AutoCloseable {
 
     private final ImageLoader loader = new ImageLoader();
 
+    private final LabSession session;
+
+    private final ImageView preview = new ImageView();
+
+    private final Label details = new Label("No image selected");
+
     private final Label status = new Label("Ready. Open an image to get started.");
 
     private final Button open = new Button("Choose Image");
@@ -84,6 +90,10 @@ public final class WorkspaceView extends BorderPane implements AutoCloseable {
     }
 
     WorkspaceView(Stage owner, LabSession session) {
+        this.owner = owner;
+        this.session = session;
+
+        session.busy.addListener((observable, before, after) -> updateBusy(after));
     }
 
 }
