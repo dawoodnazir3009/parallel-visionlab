@@ -27,6 +27,14 @@ public final class WorkspaceView extends BorderPane implements AutoCloseable {
 
     private final ImageLoader loader = new ImageLoader();
 
+    private final Label status = new Label("Ready. Open an image to get started.");
+
+    private final Button open = new Button("Choose Image");
+
+    private final Button clear = new Button("Clear");
+
+    private final Label empty = new Label("Your image will appear here\nPNG, JPEG, BMP or GIF");
+
     public WorkspaceView(Stage owner) {
         this(owner, new LabSession());
     }
