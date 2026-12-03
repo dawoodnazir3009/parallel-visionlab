@@ -41,6 +41,14 @@ final class BenchmarkUsageView extends VBox implements AutoCloseable {
 
         setId("benchmark-live-usage");
 
+        getChildren().add(UiCards.columns(
+                UiCards.panel("LIVE SYSTEM CPU", cpu, chart(cpuHistory, "cpu")),
+                UiCards.panel("LIVE SYSTEM RAM", ram, chart(ramHistory, "ram")),
+                UiCards.panel("LIVE JVM HEAP", heap, chart(heapHistory, "heap")),
+                UiCards.panel("LIVE GPU LOAD", gpu, chart(gpuHistory, "gpu")),
+                UiCards.panel("LIVE GPU VRAM", vram, chart(vramHistory, "vram"))
+        ));
+
         sceneProperty().addListener((observable, before, after) -> {
             if (after == null) {
                 stop();
@@ -106,13 +114,79 @@ final class BenchmarkUsageView extends VBox implements AutoCloseable {
         return label;
     }
 
+    private void start() {
+        if (closed || poll != null) {
+            return;
+        }
+
+        poll = sampler.scheduleWithFixedDelay(() -> {
+            RuntimeSnapshot runtime = RuntimeSnapshot.capture();
+            var nvidia = NvidiaTelemetry.sample();
+
+            Platform.runLater(() -> {
+                if (closed || getScene() == null) {
+                    return;
+                }
+
+                cpu.setText(
+                        runtime.cpuLoad() < 0
+                                ? "Unavailable"
+                                : number(runtime.cpuLoad() * 100, "%")
+                );
+
+                heap.setText(number(runtime.usedHeapBytes() / 1048576.0, " MB"));
+                ram.setText(runtime.memorySummary());
+
+                gpu.setText(
+                        nvidia.map(reading -> number(reading.utilization(), "%"))
+                                .orElse("Unavailable")
+                );
+
+                vram.setText(
+                        nvidia.map(reading ->
+                                number(reading.usedMiB(), "") + " / "
+                                        + number(reading.totalMiB(), " MiB")
+                        ).orElse("Unavailable")
+                );
+
+                append(cpuHistory, runtime.cpuLoad() >= 0
+                        ? runtime.cpuLoad() * 100 : Double.NaN);
+
+                append(heapHistory,
+                        100.0 * runtime.usedHeapBytes() / runtime.maxHeapBytes());
+
+                append(ramHistory, runtime.memoryFraction() * 100);
+
+                append(gpuHistory,
+                        nvidia.map(NvidiaTelemetry.Snapshot::utilization)
+                                .orElse(Double.NaN));
+
+                append(vramHistory,
+                        nvidia.map(reading ->
+                                100.0 * reading.usedMiB() / reading.totalMiB()
+                        ).orElse(Double.NaN));
+            });
+
+        }, 0, 2, TimeUnit.SECONDS);
+    }
+
     private static String number(double value, String unit) {
         return Double.isFinite(value)
                 ? String.format(Locale.ROOT, "%.0f%s", value, unit)
                 : "Unavailable";
     }
 
+    private void stop() {
+        if (poll != null) {
+            poll.cancel(true);
+            poll = null;
+        }
+    }
+
     @Override
     public void close() {
+        closed = true;
+        stop();
+        sampler.shutdownNow();
     }
 }
