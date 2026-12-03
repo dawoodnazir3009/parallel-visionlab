@@ -3,8 +3,8 @@ package com.parallelvisionlab.model;
 import java.util.Locale;
 
 public enum FilterOperation {
-    GRAYSCALE("Grayscale"),
-    GAUSSIAN("Gaussian Blur"),
+    GRAYSCALE("Grayscale", "grayscale"),
+    GAUSSIAN("Gaussian Blur", "gaussian"),
     SOBEL("Sobel Edge Detection"),
     SHARPEN("Sharpen Convolution");
 
