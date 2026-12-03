@@ -15,4 +15,9 @@ public enum FilterOperation {
     public String displayLabel() {
         return label;
     }
+
+    @Override
+    public String toString() {
+        return label;
+    }
 }
