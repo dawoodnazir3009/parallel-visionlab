@@ -19,6 +19,9 @@ final class OverviewView extends VBox {
         Button benchmark = new Button("View Benchmark Lab →");
         benchmark.setOnAction(event -> navigate.accept(LabPage.BENCHMARK));
 
+        Button monitor = new Button("Open Live Monitor →");
+        monitor.setOnAction(event -> navigate.accept(LabPage.MONITOR));
+
     }
 
 }
