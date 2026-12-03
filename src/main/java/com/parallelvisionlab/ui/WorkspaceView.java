@@ -110,6 +110,19 @@ public final class WorkspaceView extends BorderPane implements AutoCloseable {
         empty.setTextAlignment(javafx.scene.text.TextAlignment.CENTER);
 
         empty.getStyleClass().add("muted");
+
+        ImagePreviewPane canvas = new ImagePreviewPane(preview, empty);
+
+        details.setWrapText(true);
+
+        status.getStyleClass().add("muted");
+
+        status.setWrapText(true);
+
+        HBox actions = new HBox(10, open, clear);
+
+        VBox input = UiCards.panel("Input image", canvas, details, actions, status);
     }
 
 }
+
