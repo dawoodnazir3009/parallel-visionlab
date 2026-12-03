@@ -15,23 +15,15 @@ import javafx.scene.layout.VBox;
 final class BenchmarkUsageView extends VBox implements AutoCloseable {
 
     private final Label cpu = value("benchmark-live-cpu");
-
     private final Label heap = value("benchmark-live-heap");
-
     private final Label ram = value("benchmark-live-ram");
-
     private final Label gpu = value("benchmark-live-gpu");
-
     private final Label vram = value("benchmark-live-vram");
 
     private final XYChart.Series<Number, Number> cpuHistory = new XYChart.Series<>();
-
     private final XYChart.Series<Number, Number> heapHistory = new XYChart.Series<>();
-
     private final XYChart.Series<Number, Number> ramHistory = new XYChart.Series<>();
-
     private final XYChart.Series<Number, Number> gpuHistory = new XYChart.Series<>();
-
     private final XYChart.Series<Number, Number> vramHistory = new XYChart.Series<>();
 
     private final long started = System.nanoTime();
@@ -63,7 +55,6 @@ final class BenchmarkUsageView extends VBox implements AutoCloseable {
             String name
     ) {
         NumberAxis time = new NumberAxis();
-
         time.setForceZeroInRange(false);
 
         NumberAxis percent = new NumberAxis(0, 100, 25);
@@ -82,6 +73,14 @@ final class BenchmarkUsageView extends VBox implements AutoCloseable {
         chart.setAnimated(false);
         chart.setCreateSymbols(false);
         chart.setLegendVisible(false);
+        chart.setHorizontalGridLinesVisible(false);
+        chart.setVerticalGridLinesVisible(false);
+        chart.setHorizontalZeroLineVisible(false);
+        chart.setVerticalZeroLineVisible(false);
+        chart.setMinSize(0, 60);
+        chart.setPrefHeight(70);
+        chart.setMaxHeight(70);
+        chart.setAccessibleText(name + " live history, percent, latest 60 samples");
 
         return chart;
     }
