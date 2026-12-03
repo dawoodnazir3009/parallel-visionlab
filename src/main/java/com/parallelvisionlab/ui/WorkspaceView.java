@@ -229,9 +229,26 @@ public final class WorkspaceView extends BorderPane implements AutoCloseable {
                         + (workers == 1 ? "" : "s") + ")";
         int leafRows = threshold.getValue();
         status.setText("Applying " + request.operation() + " using " + execution + "...");
+
+        Task<ProcessedImage> task = new Task<>() {
+            @Override
+            protected ProcessedImage call() {
+                var engine = engines.select(selectedBackend, workers, leafRows);
+                long start = System.nanoTime();
+                PixelImage pixels = engine.process(input, request);
+                long elapsed = System.nanoTime() - start;
+                var expected = selectedBackend == ExecutionBackend.SEQUENTIAL ? pixels :
+                        new com.parallelvisionlab.engine.SequentialProcessor().process(input, request);
+                if (!com.parallelvisionlab.service.ImageValidation.compare(
+                        expected, pixels, selectedBackend.gpu() ? 1 : 0).passed()) {
+                    throw new IllegalStateException(
+                            "Output validation failed; result was not accepted.");
+                }
+                return new ProcessedImage(pixels, PixelImages.toFx(pixels), elapsed);
+            }
+        };
     }
 }
-
 
 
 
