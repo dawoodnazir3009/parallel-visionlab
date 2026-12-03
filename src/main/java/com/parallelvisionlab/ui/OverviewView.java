@@ -22,6 +22,9 @@ final class OverviewView extends VBox {
         Button monitor = new Button("Open Live Monitor →");
         monitor.setOnAction(event -> navigate.accept(LabPage.MONITOR));
 
+        VBox measured = new VBox(12);
+
     }
 
 }
+
