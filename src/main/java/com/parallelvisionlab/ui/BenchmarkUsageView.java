@@ -58,6 +58,34 @@ final class BenchmarkUsageView extends VBox implements AutoCloseable {
         });
     }
 
+    private LineChart<Number, Number> chart(
+            XYChart.Series<Number, Number> history,
+            String name
+    ) {
+        NumberAxis time = new NumberAxis();
+
+        time.setForceZeroInRange(false);
+
+        NumberAxis percent = new NumberAxis(0, 100, 25);
+
+        for (NumberAxis axis : new NumberAxis[]{time, percent}) {
+            axis.setTickLabelsVisible(false);
+            axis.setTickMarkVisible(false);
+            axis.setMinorTickVisible(false);
+            axis.setOpacity(0);
+        }
+
+        LineChart<Number, Number> chart = new LineChart<>(time, percent);
+
+        chart.setId("benchmark-history-" + name);
+        chart.getData().add(history);
+        chart.setAnimated(false);
+        chart.setCreateSymbols(false);
+        chart.setLegendVisible(false);
+
+        return chart;
+    }
+
     @Override
     public void close() {
     }
