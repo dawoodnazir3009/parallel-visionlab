@@ -66,6 +66,11 @@ final class OverviewView extends VBox {
             }
         };
 
+        session.history.addListener(
+                (javafx.collections.ListChangeListener<com.parallelvisionlab.benchmark.BenchmarkRun>)
+                        change -> refresh.run()
+        );
+
     }
 
 }
