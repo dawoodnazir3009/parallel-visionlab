@@ -26,10 +26,21 @@ final class OverviewView extends VBox {
 
         Runnable refresh = () -> {
             measured.getChildren().clear();
+
+            if (session.history.isEmpty()) {
+                measured.getChildren().add(
+                        UiCards.empty(
+                                "No measured experiments yet",
+                                "Run a CPU comparison in Benchmark Lab."
+                        )
+                );
+                return;
+            }
         };
 
     }
 
 }
+
 
 
