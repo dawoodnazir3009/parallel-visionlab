@@ -108,6 +108,11 @@ final class MeasuredBenchmarkView extends VBox implements AutoCloseable {
 
             session.busy.set(true);
             cancel.setDisable(false);
+
+            status.setText(
+                    "Measuring " + request.operation() + " · " + name
+                            + ". Every output is validated against sequential."
+            );
         });
     }
 
