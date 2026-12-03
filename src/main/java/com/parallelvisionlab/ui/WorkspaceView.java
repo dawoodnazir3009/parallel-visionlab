@@ -122,6 +122,26 @@ public final class WorkspaceView extends BorderPane implements AutoCloseable {
         HBox actions = new HBox(10, open, clear);
 
         VBox input = UiCards.panel("Input image", canvas, details, actions, status);
+
+        operation.getItems().setAll(FilterOperation.values());
+
+        operation.setValue(FilterOperation.GRAYSCALE);
+
+        operation.setMaxWidth(Double.MAX_VALUE);
+
+        operation.setId("filter-operation");
+
+        radius.setId("gaussian-radius");
+
+        threshold.setId("forkjoin-threshold");
+
+        threshold.setMaxWidth(Double.MAX_VALUE);
+
+        sigma.setId("gaussian-sigma");
+
+        radius.setMaxWidth(Double.MAX_VALUE);
+
+        sigma.setMaxWidth(Double.MAX_VALUE);
     }
 
 }
