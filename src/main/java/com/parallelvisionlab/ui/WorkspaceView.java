@@ -395,6 +395,21 @@ private <T> void runTask(Task<T> task, Consumer<T> success, boolean cancellable)
     worker.start();
 }
 
+@Override
+public void close() {
+    closed = true;
+
+    if (activeTask != null) {
+        activeTask.cancel(true);
+    }
+
+    engines.close();
+}
+
+private record LoadedImage(Image preview, PixelImage pixels) { }
+
+private record ProcessedImage(PixelImage pixels, Image preview, long nanoseconds) { }
+
 }
 
 
