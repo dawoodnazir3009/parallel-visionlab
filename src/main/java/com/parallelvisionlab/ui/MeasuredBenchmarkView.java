@@ -53,6 +53,12 @@ final class MeasuredBenchmarkView extends VBox implements AutoCloseable {
                 100,
                 preferences.iterations()
         );
+
+        Spinner<Integer> workers = new Spinner<>(
+                1,
+                com.parallelvisionlab.service.CpuLimits.MAX_WORKERS,
+                preferences.workers()
+        );
     }
 
     @Override
