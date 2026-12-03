@@ -35,8 +35,10 @@ final class MeasuredBenchmarkView extends VBox implements AutoCloseable {
 
     private Task<BenchmarkRun> active;
 
-    MeasuredBenchmarkView() {
+    MeasuredBenchmarkView(LabSession session) {
         super(14);
+
+        this.session = session;
     }
 
     @Override
