@@ -13,6 +13,28 @@ import java.util.function.Function;
 /** Real measurements over the image and filter selected in Image Workspace. */
 final class MeasuredBenchmarkView extends VBox implements AutoCloseable {
 
+    private LabSession session;
+
+    private final Label status = UiCards.label(
+            "Load an image and choose a filter in Image Workspace first.",
+            "muted"
+    );
+
+    private final Label summary = UiCards.label(
+            "No benchmark has been run",
+            "metric-value"
+    );
+
+    private final TableView<BenchmarkRun.Measurement> table = new TableView<>();
+
+    private final VBox bars = new VBox(12);
+
+    private final ProgressBar progress = new ProgressBar(0);
+
+    private final BenchmarkUsageView usage = new BenchmarkUsageView();
+
+    private Task<BenchmarkRun> active;
+
     MeasuredBenchmarkView() {
         super(14);
     }
