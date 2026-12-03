@@ -38,6 +38,11 @@ final class OverviewView extends VBox {
             }
 
             var run = session.history.getFirst();
+
+            double largest = run.measurements().stream()
+                    .mapToDouble(com.parallelvisionlab.benchmark.BenchmarkRun.Measurement::medianMs)
+                    .max()
+                    .orElse(1);
         };
 
     }
