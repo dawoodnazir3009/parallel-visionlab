@@ -1,19 +1,8 @@
 
 package com.parallelvisionlab.ui;
 
-import com.parallelvisionlab.service.ImageLoader;
-import com.parallelvisionlab.service.PixelImages;
-import com.parallelvisionlab.service.PngExporter;
-import com.parallelvisionlab.model.PixelImage;
-import com.parallelvisionlab.model.FilterOperation;
-import com.parallelvisionlab.model.ProcessingRequest;
-import com.parallelvisionlab.model.ExecutionBackend;
-import com.parallelvisionlab.service.ProcessingEngines;
-
-import java.io.File;
-import java.util.Locale;
-import java.util.function.Consumer;
-
+import com.parallelvisionlab.model.*;
+import com.parallelvisionlab.service.*;
 import javafx.concurrent.Task;
 import javafx.scene.control.*;
 import javafx.scene.image.Image;
@@ -22,7 +11,10 @@ import javafx.scene.layout.*;
 import javafx.stage.FileChooser;
 import javafx.stage.Stage;
 
-public final class WorkspaceView extends BorderPane implements AutoCloseable {
+import java.io.File;
+import java.util.function.Consumer;
+
+final class WorkspaceView extends BorderPane implements AutoCloseable {
 
     private final ImageLoader loader = new ImageLoader();
     private final LabSession session;
@@ -159,26 +151,26 @@ public final class WorkspaceView extends BorderPane implements AutoCloseable {
         });
     }
 
-    private ComboBox<String> choice(String... values) {
-        ComboBox<String> choice = new ComboBox<>();
-        choice.getItems().addAll(values);
-        choice.getSelectionModel().selectFirst();
-        choice.setMaxWidth(Double.MAX_VALUE);
-        return choice;
+    private static ComboBox<String> choice(String... values) {
+        ComboBox<String> box = new ComboBox<>();
+        box.getItems().setAll(values);
+        box.setValue(values[0]);
+        box.setMaxWidth(Double.MAX_VALUE);
+        return box;
     }
 
-    private VBox field(String name, Control control) {
-        Label label = UiCards.label(name, "muted");
-        label.setLabelFor(control);
+    private static VBox field(String title, javafx.scene.Node control) {
+        Label label = new Label(title);
+        label.getStyleClass().add("field-label");
         return new VBox(6, label, control);
     }
 
     private File chooseImageFile() {
         FileChooser chooser = new FileChooser();
-        chooser.setTitle("Open image");
-        chooser.getExtensionFilters().addAll(
-                new FileChooser.ExtensionFilter("Images", "*.png", "*.jpg", "*.jpeg", "*.bmp", "*.gif"),
-                new FileChooser.ExtensionFilter("All files", "*.*"));
+        chooser.setTitle("Choose an image");
+        chooser.getExtensionFilters().add(
+                new FileChooser.ExtensionFilter("Image files", "*.png", "*.jpg", "*.jpeg", "*.bmp", "*.gif")
+        );
         return chooser.showOpenDialog(owner);
     }
 
@@ -187,64 +179,58 @@ public final class WorkspaceView extends BorderPane implements AutoCloseable {
         if (file == null) {
             return;
         }
-        status.setText("Loading " + file.getName() + "...");
+
+        status.setText("Loading image...");
         Task<LoadedImage> task = new Task<>() {
             @Override
             protected LoadedImage call() throws Exception {
-                Image image = loader.load(file.toPath());
-                return new LoadedImage(image, PixelImages.fromFx(image));
+                PixelImage pixels = loader.load(file.toPath());
+                Image image = loader.preview(file.toPath());
+                return new LoadedImage(image, pixels);
             }
         };
+
         runTask(task, loaded -> {
-            engines.releaseCudaResources();
-            Image image = loaded.preview();
             source = loaded.pixels();
             sourceName = file.getName();
+            preview.setImage(loaded.preview());
             session.input.set(source);
-            session.sourceName.set(sourceName);
-            resetOutput();
-            preview.setImage(image);
             empty.setVisible(false);
-            details.setText(file.getName() + " | " + (int) image.getWidth() + " × "
-                    + (int) image.getHeight() + " pixels");
-            status.setText("Image loaded. Preview fits the window; original resolution is preserved.");
+            details.setText(source.width() + " × " + source.height() + " pixels");
+            status.setText("Image loaded successfully.");
+            clear.setDisable(false);
+            process.setDisable(false);
+            resetOutput();
         });
     }
 
     private void processImage() {
-        PixelImage input = source;
-        if (input == null) {
+        if (source == null || busy) {
             return;
         }
-        ProcessingRequest request = new ProcessingRequest(
-                operation.getValue(), radius.getValue(), sigma.getValue());
-        ExecutionBackend selectedBackend = backend.getValue();
-        int workers = selectedBackend == ExecutionBackend.SEQUENTIAL || selectedBackend.gpu() ? 1 :
-                (threads.getValue().equals("Automatic")
-                        ? ProcessingEngines.automaticWorkers()
-                        : Integer.parseInt(threads.getValue()));
-        String execution = selectedBackend.gpu()
-                ? selectedBackend + " (persistent CUDA worker)"
-                : selectedBackend + " (" + workers + " configured worker"
-                        + (workers == 1 ? "" : "s") + ")";
-        int leafRows = threshold.getValue();
-        status.setText("Applying " + request.operation() + " using " + execution + "...");
 
+        ProcessingRequest request = session.request.get();
+        ExecutionBackend selectedBackend = backend.getValue();
+        int workers = threads.getValue().equals("Automatic")
+                ? Runtime.getRuntime().availableProcessors()
+                : Integer.parseInt(threads.getValue());
+
+        String description = selectedBackend + " processing";
+        status.setText("Processing image using " + description + "...");
+
+        PixelImage input = source;
         Task<ProcessedImage> task = new Task<>() {
             @Override
-            protected ProcessedImage call() {
-                var engine = engines.select(selectedBackend, workers, leafRows);
+            protected ProcessedImage call() throws Exception {
                 long start = System.nanoTime();
-                PixelImage pixels = engine.process(input, request);
+                ImageProcessor processor = engines.processor(selectedBackend, workers, threshold.getValue());
+                PixelImage output = processor.process(input, request);
+                ImageValidation.validate(output);
+                PixelImage reference = new SequentialProcessor().process(input, request);
+                ImageValidation.validate(reference);
                 long elapsed = System.nanoTime() - start;
-                var expected = selectedBackend == ExecutionBackend.SEQUENTIAL ? pixels :
-                        new com.parallelvisionlab.engine.SequentialProcessor().process(input, request);
-                if (!com.parallelvisionlab.service.ImageValidation.compare(
-                        expected, pixels, selectedBackend.gpu() ? 1 : 0).passed()) {
-                    throw new IllegalStateException(
-                            "Output validation failed; result was not accepted.");
-                }
-                return new ProcessedImage(pixels, PixelImages.toFx(pixels), elapsed);
+                Image image = loader.preview(output);
+                return new ProcessedImage(output, image, elapsed);
             }
         };
 
@@ -253,9 +239,8 @@ public final class WorkspaceView extends BorderPane implements AutoCloseable {
             resultOperation = request.operation();
             outputPreview.setImage(processed.preview());
             outputEmpty.setVisible(false);
-            status.setText(String.format(Locale.ROOT,
-                    "%s · %s · %.2f ms single execution (not a benchmark). Original preserved.",
-                    request.operation(), execution, processed.nanoseconds() / 1_000_000.0));
+            save.setDisable(false);
+            status.setText("Processing completed in " + processed.nanoseconds() / 1_000_000 + " ms.");
         }, true);
     }
 
@@ -263,18 +248,31 @@ public final class WorkspaceView extends BorderPane implements AutoCloseable {
         if (result == null) {
             return;
         }
+
         FileChooser chooser = new FileChooser();
-        chooser.setTitle("Save " + resultOperation + " PNG");
-        int dot = sourceName.lastIndexOf('.');
-        chooser.setInitialFileName(
-                (dot > 0 ? sourceName.substring(0, dot) : sourceName)
-                        + "-" + resultOperation.fileSuffix() + ".png");
+        chooser.setTitle("Save processed image");
+        chooser.setInitialFileName(sourceName.replaceFirst("\\.[^.]+$", "") + "-processed.png");
         chooser.getExtensionFilters().add(
-                new FileChooser.ExtensionFilter("PNG image", "*.png"));
+                new FileChooser.ExtensionFilter("PNG image", "*.png")
+        );
+
         File file = chooser.showSaveDialog(owner);
         if (file == null) {
             return;
         }
+
+        PixelImage output = result;
+        status.setText("Saving PNG...");
+        Task<Void> task = new Task<>() {
+            @Override
+            protected Void call() throws Exception {
+                new PngExporter().save(output, file.toPath());
+                return null;
+            }
+        };
+
+        runTask(task, ignored ->
+                status.setText("Full-resolution PNG saved to " + file.getAbsolutePath()));
     }
 }
 
