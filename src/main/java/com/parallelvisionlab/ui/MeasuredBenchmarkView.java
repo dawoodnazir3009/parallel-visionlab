@@ -113,6 +113,33 @@ final class MeasuredBenchmarkView extends VBox implements AutoCloseable {
                     "Measuring " + request.operation() + " · " + name
                             + ". Every output is validated against sequential."
             );
+
+            active = new Task<>() {
+                @Override
+                protected BenchmarkRun call() {
+                    var result = new BenchmarkRunner(useCuda).run(
+                            input,
+                            name,
+                            request,
+                            config,
+                            value -> updateProgress(value, 1)
+                    );
+
+                    try {
+                        session.archive.save(result);
+                        updateMessage(
+                                "Results saved. CPU validation exact; GPU RGB tolerance 1, alpha exact."
+                        );
+                    } catch (java.io.IOException exception) {
+                        updateMessage(
+                                "Measured results available this session; saving history failed: "
+                                        + exception.getMessage()
+                        );
+                    }
+
+                    return result;
+                }
+            };
         });
     }
 
