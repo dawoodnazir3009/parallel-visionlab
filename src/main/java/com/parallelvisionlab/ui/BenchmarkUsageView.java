@@ -46,6 +46,8 @@ final class BenchmarkUsageView extends VBox implements AutoCloseable {
 
     BenchmarkUsageView() {
         super(12);
+
+        setId("benchmark-live-usage");
     }
 
     @Override
