@@ -51,12 +51,25 @@ final class OverviewView extends VBox {
                 );
                 bar.setMaxWidth(Double.MAX_VALUE);
 
+                measured.getChildren().add(
+                        new VBox(
+                                6,
+                                UiCards.label(
+                                        result.backend() + " · " +
+                                                String.format(java.util.Locale.ROOT, "%.3f ms", result.medianMs()),
+                                        "chart-label"
+                                ),
+                                bar
+                        )
+                );
+
             }
         };
 
     }
 
 }
+
 
 
 
