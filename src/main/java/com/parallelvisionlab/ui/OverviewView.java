@@ -12,6 +12,11 @@ final class OverviewView extends VBox {
 
         super(14);
 
+        Button workspace = new Button("Open Image Workspace →");
+        workspace.getStyleClass().add("primary");
+        workspace.setOnAction(event -> navigate.accept(LabPage.WORKSPACE));
+
     }
 
 }
+
