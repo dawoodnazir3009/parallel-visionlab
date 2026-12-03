@@ -1,0 +1,35 @@
+
+package com.parallelvisionlab.ui;
+
+import com.parallelvisionlab.service.ImageLoader;
+import com.parallelvisionlab.service.PixelImages;
+import com.parallelvisionlab.service.PngExporter;
+import com.parallelvisionlab.model.PixelImage;
+import com.parallelvisionlab.model.FilterOperation;
+import com.parallelvisionlab.model.ProcessingRequest;
+import com.parallelvisionlab.model.ExecutionBackend;
+import com.parallelvisionlab.service.ProcessingEngines;
+
+import java.io.File;
+import java.util.Locale;
+import java.util.function.Consumer;
+
+import javafx.concurrent.Task;
+import javafx.scene.control.*;
+import javafx.scene.image.Image;
+import javafx.scene.image.ImageView;
+import javafx.scene.layout.*;
+import javafx.stage.FileChooser;
+import javafx.stage.Stage;
+
+/** Background sequential/multithreaded filters and full-resolution PNG export. */
+public final class WorkspaceView extends BorderPane implements AutoCloseable {
+
+    public WorkspaceView(Stage owner) {
+        this(owner, new LabSession());
+    }
+
+    WorkspaceView(Stage owner, LabSession session) {
+    }
+
+}
