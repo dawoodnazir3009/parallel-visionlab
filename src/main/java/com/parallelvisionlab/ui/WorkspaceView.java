@@ -57,6 +57,14 @@ public final class WorkspaceView extends BorderPane implements AutoCloseable {
 
     private final Spinner<Integer> threshold = new Spinner<>(1, 2048, 32);
 
+    private final Spinner<Double> sigma = new Spinner<>(0.1, 10.0, 1.2, 0.1);
+
+    private final ProgressIndicator activity = new ProgressIndicator();
+
+    private final Button save = new Button("Save PNG");
+
+    private final ImageView outputPreview = new ImageView();
+
     public WorkspaceView(Stage owner) {
         this(owner, new LabSession());
     }
