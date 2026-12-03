@@ -85,6 +85,33 @@ final class BenchmarkUsageView extends VBox implements AutoCloseable {
         return chart;
     }
 
+    private void append(XYChart.Series<Number, Number> history, double percent) {
+        // Unavailable readings are never plotted as zero.
+        if (!Double.isFinite(percent)) {
+            return;
+        }
+
+        double seconds = (System.nanoTime() - started) / 1_000_000_000.0;
+
+        history.getData().add(new XYChart.Data<>(seconds, percent));
+
+        if (history.getData().size() > 60) {
+            history.getData().removeFirst();
+        }
+    }
+
+    private static Label value(String id) {
+        Label label = UiCards.label("Sampling…", "live-value");
+        label.setId(id);
+        return label;
+    }
+
+    private static String number(double value, String unit) {
+        return Double.isFinite(value)
+                ? String.format(Locale.ROOT, "%.0f%s", value, unit)
+                : "Unavailable";
+    }
+
     @Override
     public void close() {
     }
