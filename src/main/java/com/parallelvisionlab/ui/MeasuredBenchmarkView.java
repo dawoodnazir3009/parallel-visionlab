@@ -91,6 +91,21 @@ final class MeasuredBenchmarkView extends VBox implements AutoCloseable {
         }
 
         progress.setMaxWidth(Double.MAX_VALUE);
+
+        run.setOnAction(event -> {
+            var input = session.input.get();
+            var request = session.request.get();
+            String name = session.sourceName.get();
+
+            var config = new BenchmarkConfig(
+                    warmups.getValue(),
+                    repeats.getValue(),
+                    workers.getValue(),
+                    threshold.getValue()
+            );
+
+            boolean useCuda = includeCuda.isSelected();
+        });
     }
 
     @Override
