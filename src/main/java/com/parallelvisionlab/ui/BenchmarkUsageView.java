@@ -1,0 +1,54 @@
+package com.parallelvisionlab.ui;
+
+import com.parallelvisionlab.service.NvidiaTelemetry;
+import com.parallelvisionlab.service.RuntimeSnapshot;
+
+import java.util.Locale;
+import java.util.concurrent.*;
+
+import javafx.application.Platform;
+import javafx.scene.control.Label;
+import javafx.scene.chart.*;
+import javafx.scene.layout.VBox;
+
+/** Live host measurements, independent of the benchmark's engine timing. */
+final class BenchmarkUsageView extends VBox implements AutoCloseable {
+
+    private final Label cpu = value("benchmark-live-cpu");
+
+    private final Label heap = value("benchmark-live-heap");
+
+    private final Label ram = value("benchmark-live-ram");
+
+    private final Label gpu = value("benchmark-live-gpu");
+
+    private final Label vram = value("benchmark-live-vram");
+
+    private final XYChart.Series<Number, Number> cpuHistory = new XYChart.Series<>();
+
+    private final XYChart.Series<Number, Number> heapHistory = new XYChart.Series<>();
+
+    private final XYChart.Series<Number, Number> ramHistory = new XYChart.Series<>();
+
+    private final XYChart.Series<Number, Number> gpuHistory = new XYChart.Series<>();
+
+    private final XYChart.Series<Number, Number> vramHistory = new XYChart.Series<>();
+
+    private final long started = System.nanoTime();
+
+    private final ScheduledExecutorService sampler = Executors.newSingleThreadScheduledExecutor(
+            Thread.ofPlatform().daemon(true).name("visionlab-benchmark-telemetry").factory()
+    );
+
+    private ScheduledFuture<?> poll;
+
+    private boolean closed;
+
+    BenchmarkUsageView() {
+        super(12);
+    }
+
+    @Override
+    public void close() {
+    }
+}
