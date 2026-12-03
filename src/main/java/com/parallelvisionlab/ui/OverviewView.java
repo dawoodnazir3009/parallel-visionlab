@@ -16,7 +16,9 @@ final class OverviewView extends VBox {
         workspace.getStyleClass().add("primary");
         workspace.setOnAction(event -> navigate.accept(LabPage.WORKSPACE));
 
+        Button benchmark = new Button("View Benchmark Lab →");
+        benchmark.setOnAction(event -> navigate.accept(LabPage.BENCHMARK));
+
     }
 
 }
-
