@@ -25,6 +25,8 @@ import javafx.stage.Stage;
 /** Background sequential/multithreaded filters and full-resolution PNG export. */
 public final class WorkspaceView extends BorderPane implements AutoCloseable {
 
+    private final ImageLoader loader = new ImageLoader();
+
     public WorkspaceView(Stage owner) {
         this(owner, new LabSession());
     }
