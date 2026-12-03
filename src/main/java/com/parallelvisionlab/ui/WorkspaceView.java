@@ -49,6 +49,14 @@ public final class WorkspaceView extends BorderPane implements AutoCloseable {
 
     private final ProcessingEngines engines = new ProcessingEngines();
 
+    private Task<?> activeTask;
+
+    private boolean closed;
+
+    private final Spinner<Integer> radius = new Spinner<>(1, 7, 2);
+
+    private final Spinner<Integer> threshold = new Spinner<>(1, 2048, 32);
+
     public WorkspaceView(Stage owner) {
         this(owner, new LabSession());
     }
