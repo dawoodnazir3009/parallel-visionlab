@@ -43,11 +43,16 @@ final class OverviewView extends VBox {
                     .mapToDouble(com.parallelvisionlab.benchmark.BenchmarkRun.Measurement::medianMs)
                     .max()
                     .orElse(1);
+
+            for (var result : run.measurements()) {
+
+            }
         };
 
     }
 
 }
+
 
 
 
