@@ -89,6 +89,8 @@ final class MeasuredBenchmarkView extends VBox implements AutoCloseable {
         }) {
             spinner.disableProperty().bind(session.busy);
         }
+
+        progress.setMaxWidth(Double.MAX_VALUE);
     }
 
     @Override
