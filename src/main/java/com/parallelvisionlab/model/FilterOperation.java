@@ -9,9 +9,11 @@ public enum FilterOperation {
     SHARPEN("Sharpen Convolution");
 
     private final String label;
+    private final String fileSuffix;
 
     FilterOperation(String label) {
         this.label = label;
+        this.fileSuffix = name().toLowerCase(Locale.ROOT);
     }
 
     public String displayLabel() {
@@ -19,7 +21,7 @@ public enum FilterOperation {
     }
 
     public String fileSuffix() {
-        return name().toLowerCase(Locale.ROOT);
+        return fileSuffix;
     }
 
     @Override
