@@ -231,6 +231,21 @@ public final class WorkspaceView extends BorderPane implements AutoCloseable {
         threads.valueProperty().addListener((observable, before, after) -> configurationChanged());
 
         threshold.valueProperty().addListener((observable, before, after) -> configurationChanged());
+
+        updateParameterControls();
+
+        clear.setOnAction(event -> {
+            engines.releaseCudaResources();
+            preview.setImage(null);
+            source = null;
+            session.input.set(null);
+            resetOutput();
+            empty.setVisible(true);
+            details.setText("No image selected");
+            status.setText("Ready. Open an image to get started.");
+            clear.setDisable(true);
+            process.setDisable(true);
+        });
     }
 
 }
