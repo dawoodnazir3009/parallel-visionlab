@@ -338,6 +338,43 @@ private <T> void runTask(Task<T> task, Consumer<T> success) {
     runTask(task, success, false);
 }
 
+private <T> void runTask(Task<T> task, Consumer<T> success, boolean cancellable) {
+    if (closed) {
+        return;
+    }
+
+    this.cancellable = cancellable;
+    activeTask = task;
+    setBusy(true);
+
+    task.setOnSucceeded(event -> {
+        activeTask = null;
+        if (closed) {
+            return;
+        }
+        try {
+            success.accept(task.getValue());
+        } finally {
+            setBusy(false);
+        }
+    });
+
+    task.setOnFailed(event -> {
+        activeTask = null;
+        if (closed) {
+            return;
+        }
+
+        setBusy(false);
+        status.setText("Operation failed. Your previous image and result are preserved.");
+
+        Alert alert = new Alert(Alert.AlertType.ERROR, task.getException().getMessage());
+        alert.initOwner(owner);
+        alert.setTitle("Image operation failed");
+        alert.setHeaderText("The operation could not be completed.");
+        alert.showAndWait();
+    });
+
 }
 
 
