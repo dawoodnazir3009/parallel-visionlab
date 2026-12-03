@@ -375,6 +375,26 @@ private <T> void runTask(Task<T> task, Consumer<T> success, boolean cancellable)
         alert.showAndWait();
     });
 
+    Thread worker = new Thread(() -> {
+        try {
+            task.run();
+        } finally {
+            if (task.isCancelled()) {
+                javafx.application.Platform.runLater(() -> {
+                    if (!closed && activeTask == task) {
+                        activeTask = null;
+                        setBusy(false);
+                        status.setText("Processing cancelled. Previous input/result preserved.");
+                    }
+                });
+            }
+        }
+    }, "visionlab-image-task");
+
+    worker.setDaemon(true);
+    worker.start();
+}
+
 }
 
 
