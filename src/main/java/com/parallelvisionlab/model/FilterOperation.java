@@ -16,6 +16,11 @@ public enum FilterOperation {
         this.fileSuffix = name().toLowerCase(Locale.ROOT);
     }
 
+    FilterOperation(String label, String fileSuffix) {
+        this.label = label;
+        this.fileSuffix = fileSuffix;
+    }
+
     public String displayLabel() {
         return label;
     }
