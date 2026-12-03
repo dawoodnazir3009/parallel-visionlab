@@ -172,6 +172,95 @@ final class MeasuredBenchmarkView extends VBox implements AutoCloseable {
             thread.setDaemon(true);
             thread.start();
         });
+
+        addColumn("Backend", m -> m.backend().toString());
+        addColumn("Median ms", m -> format(m.medianMs()));
+        addColumn("Min / Max ms", m -> format(m.minimumMs()) + " / " + format(m.maximumMs()));
+        addColumn("Speedup", m -> format(m.speedup()) + "x");
+        addColumn("Efficiency", m -> m.backend().gpu() ? "N/A" : format(m.efficiency() * 100) + "%");
+        addColumn("MP/s", m -> format(m.megapixelsPerSecond()));
+        addColumn("GPU kernel ms", m -> m.backend().gpu() ? format(m.kernelMs()) : "—");
+        addColumn(
+                "GPU H2D / D2H ms",
+                m -> m.backend().gpu()
+                        ? format(m.uploadMs()) + " / " + format(m.downloadMs())
+                        : "—"
+        );
+
+        table.setColumnResizePolicy(TableView.CONSTRAINED_RESIZE_POLICY_FLEX_LAST_COLUMN);
+        table.setMinHeight(200);
+        table.setPrefHeight(210);
+        table.setPlaceholder(UiCards.label("Run a comparison to record measured CPU results.", "muted"));
+
+        TabPane results = new TabPane(
+                new Tab("Measurements", table),
+                new Tab("Runtime comparison", bars)
+        );
+        results.setTabClosingPolicy(TabPane.TabClosingPolicy.UNAVAILABLE);
+        results.setPrefHeight(240);
+
+        summary.getStyleClass().remove("metric-value");
+        summary.getStyleClass().add("panel-title");
+
+        Label timingNotes = UiCards.label(
+                "Live graphs: latest 60 samples, about 2 seconds apart; vertical scale 0–100%. "
+                        + "RAM shows physical system memory used / total; JVM heap shows Java memory only. "
+                        + "CPU/GPU are system-wide. Brief workloads may fall between samples; "
+                        + "telemetry adds background activity.",
+                "muted"
+        );
+
+        TitledPane methodology = new TitledPane(
+                "Timing and validation details",
+                UiCards.label(
+                        "CPU: engine wall-clock. New GPU runs use persistent binary pipes and cached immutable input; "
+                                + "no temporary image files. The first request includes worker/context startup; "
+                                + "later requests reuse buffers and input. Warmups are excluded, so zero warmups can "
+                                + "include startup in measured samples. Event kernel/H2D/D2H times are separate. "
+                                + "Validation and rendering are excluded. Historical file-bridge results keep their "
+                                + "original timing scope in CSV. GPU efficiency is N/A; lower runtime is not guaranteed.",
+                        "muted"
+                )
+        );
+        methodology.setExpanded(false);
+
+        getChildren().addAll(
+                usage,
+                UiCards.panel(
+                        "Benchmark configuration",
+                        UiCards.columns(
+                                field("Warm-up runs", warmups),
+                                field("Measured iterations", repeats),
+                                field("CPU workers", workers),
+                                field("Fork/Join leaf rows", threshold)
+                        ),
+                        includeCuda,
+                        new HBox(10, run, cancel),
+                        progress,
+                        status
+                ),
+                UiCards.panel("Latest measured experiment", summary, results),
+                timingNotes,
+                methodology
+        );
+
+        session.history.addListener(
+                (javafx.collections.ListChangeListener<BenchmarkRun>) change -> refresh()
+        );
+
+        refresh();
+    }
+
+    private VBox field(String name, Control control) {
+        return new VBox(6, UiCards.label(name, "muted"), control);
+    }
+
+    private void addColumn(String name, Function<BenchmarkRun.Measurement, String> value) {
+        TableColumn<BenchmarkRun.Measurement, String> column = new TableColumn<>(name);
+        column.setCellValueFactory(
+                cell -> new ReadOnlyStringWrapper(value.apply(cell.getValue()))
+        );
+        table.getColumns().add(column);
     }
 
     private void finish(Button cancel) {
@@ -182,7 +271,50 @@ final class MeasuredBenchmarkView extends VBox implements AutoCloseable {
         active = null;
     }
 
+    private void refresh() {
+        if (session.history.isEmpty()) {
+            return;
+        }
+
+        var run = session.history.getFirst();
+        summary.setText(run.request().operation() + " · " + run.width() + " × " + run.height());
+        table.getItems().setAll(run.measurements());
+        bars.getChildren().clear();
+
+        double largest = run.measurements().stream()
+                .mapToDouble(BenchmarkRun.Measurement::medianMs)
+                .max()
+                .orElse(1);
+
+        int index = 0;
+
+        for (var m : run.measurements()) {
+            ProgressBar bar = new ProgressBar(m.medianMs() / largest);
+            bar.setMaxWidth(Double.MAX_VALUE);
+            bar.getStyleClass().add("backend-" + index++);
+
+            bars.getChildren().add(
+                    new VBox(
+                            6,
+                            UiCards.label(
+                                    m.backend() + " · " + format(m.medianMs()) + " ms · validated",
+                                    "chart-label"
+                            ),
+                            bar
+                    )
+            );
+        }
+    }
+
+    private static String format(double value) {
+        return String.format(Locale.ROOT, "%.3f", value);
+    }
+
     @Override
     public void close() {
+        usage.close();
+        if (active != null) {
+            active.cancel(true);
+        }
     }
 }
