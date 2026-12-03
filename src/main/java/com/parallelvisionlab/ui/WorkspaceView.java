@@ -213,6 +213,12 @@ public final class WorkspaceView extends BorderPane implements AutoCloseable {
         VBox output = UiCards.panel("Processed output", outputCanvas, save);
 
         setCenter(new VBox(12, configuration, UiCards.columns(input, output)));
+
+        open.setOnAction(event -> chooseImage());
+
+        process.setOnAction(event -> processImage());
+
+        save.setOnAction(event -> saveResult());
     }
 
 }
