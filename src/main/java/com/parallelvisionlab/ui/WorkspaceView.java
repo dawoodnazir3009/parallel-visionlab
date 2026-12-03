@@ -258,6 +258,24 @@ public final class WorkspaceView extends BorderPane implements AutoCloseable {
                     request.operation(), execution, processed.nanoseconds() / 1_000_000.0));
         }, true);
     }
+
+    private void saveResult() {
+        if (result == null) {
+            return;
+        }
+        FileChooser chooser = new FileChooser();
+        chooser.setTitle("Save " + resultOperation + " PNG");
+        int dot = sourceName.lastIndexOf('.');
+        chooser.setInitialFileName(
+                (dot > 0 ? sourceName.substring(0, dot) : sourceName)
+                        + "-" + resultOperation.fileSuffix() + ".png");
+        chooser.getExtensionFilters().add(
+                new FileChooser.ExtensionFilter("PNG image", "*.png"));
+        File file = chooser.showSaveDialog(owner);
+        if (file == null) {
+            return;
+        }
+    }
 }
 
 
