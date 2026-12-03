@@ -39,6 +39,8 @@ final class MeasuredBenchmarkView extends VBox implements AutoCloseable {
         super(14);
 
         this.session = session;
+
+        var preferences = session.preferences.get();
     }
 
     @Override
