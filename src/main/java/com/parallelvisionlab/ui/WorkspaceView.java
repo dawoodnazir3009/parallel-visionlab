@@ -219,8 +219,21 @@ public final class WorkspaceView extends BorderPane implements AutoCloseable {
         process.setOnAction(event -> processImage());
 
         save.setOnAction(event -> saveResult());
+
+        operation.valueProperty().addListener((observable, before, after) -> configurationChanged());
+
+        radius.valueProperty().addListener((observable, before, after) -> configurationChanged());
+
+        sigma.valueProperty().addListener((observable, before, after) -> configurationChanged());
+
+        backend.valueProperty().addListener((observable, before, after) -> configurationChanged());
+
+        threads.valueProperty().addListener((observable, before, after) -> configurationChanged());
+
+        threshold.valueProperty().addListener((observable, before, after) -> configurationChanged());
     }
 
 }
+
 
 
