@@ -63,6 +63,13 @@ final class MeasuredBenchmarkView extends VBox implements AutoCloseable {
         includeCuda.setSelected(
                 com.parallelvisionlab.engine.CudaProcessor.available()
         );
+        includeCuda.disableProperty().bind(
+                session.busy.or(
+                        new javafx.beans.property.SimpleBooleanProperty(
+                                !com.parallelvisionlab.engine.CudaProcessor.available()
+                        )
+                )
+        );
     }
 
     @Override
