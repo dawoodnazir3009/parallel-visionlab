@@ -247,6 +247,16 @@ public final class WorkspaceView extends BorderPane implements AutoCloseable {
                 return new ProcessedImage(pixels, PixelImages.toFx(pixels), elapsed);
             }
         };
+
+        runTask(task, processed -> {
+            result = processed.pixels();
+            resultOperation = request.operation();
+            outputPreview.setImage(processed.preview());
+            outputEmpty.setVisible(false);
+            status.setText(String.format(Locale.ROOT,
+                    "%s · %s · %.2f ms single execution (not a benchmark). Original preserved.",
+                    request.operation(), execution, processed.nanoseconds() / 1_000_000.0));
+        }, true);
     }
 }
 
