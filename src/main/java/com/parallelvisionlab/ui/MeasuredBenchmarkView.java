@@ -142,6 +142,13 @@ final class MeasuredBenchmarkView extends VBox implements AutoCloseable {
             };
 
             progress.progressProperty().bind(active.progressProperty());
+
+            active.setOnSucceeded(done -> {
+                String message = active.getMessage();
+                session.history.add(0, active.getValue());
+                finish(cancel);
+                status.setText(message);
+            });
         });
     }
 
