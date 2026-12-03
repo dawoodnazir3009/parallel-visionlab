@@ -149,7 +149,28 @@ final class MeasuredBenchmarkView extends VBox implements AutoCloseable {
                 finish(cancel);
                 status.setText(message);
             });
+
+            active.setOnFailed(done -> {
+                String error = active.getException().getMessage();
+                finish(cancel);
+                status.setText(
+                        "Benchmark failed; no partial results recorded: " + error
+                );
+            });
+
+            active.setOnCancelled(done -> {
+                finish(cancel);
+                status.setText("Cancelled; no partial experiment recorded.");
+            });
         });
+    }
+
+    private void finish(Button cancel) {
+        progress.progressProperty().unbind();
+        progress.setProgress(0);
+        session.busy.set(false);
+        cancel.setDisable(true);
+        active = null;
     }
 
     @Override
