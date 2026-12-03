@@ -47,6 +47,12 @@ final class MeasuredBenchmarkView extends VBox implements AutoCloseable {
                 20,
                 preferences.warmups()
         );
+
+        Spinner<Integer> repeats = new Spinner<>(
+                1,
+                100,
+                preferences.iterations()
+        );
     }
 
     @Override
