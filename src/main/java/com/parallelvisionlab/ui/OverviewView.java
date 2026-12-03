@@ -71,9 +71,12 @@ final class OverviewView extends VBox {
                         change -> refresh.run()
         );
 
+        refresh.run();
+
     }
 
 }
+
 
 
 
