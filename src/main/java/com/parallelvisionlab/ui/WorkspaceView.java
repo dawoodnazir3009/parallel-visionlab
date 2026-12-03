@@ -12,6 +12,7 @@ import javafx.stage.FileChooser;
 import javafx.stage.Stage;
 
 import java.io.File;
+import java.lang.classfile.Label;
 import java.util.function.Consumer;
 
 final class WorkspaceView extends BorderPane implements AutoCloseable {
@@ -332,6 +333,11 @@ final class WorkspaceView extends BorderPane implements AutoCloseable {
             status.setText("Configuration changed. Apply Filter to generate a new result from the original.");
         }
     }
+
+private <T> void runTask(Task<T> task, Consumer<T> success) {
+    runTask(task, success, false);
+}
+
 }
 
 
