@@ -24,7 +24,12 @@ final class OverviewView extends VBox {
 
         VBox measured = new VBox(12);
 
+        Runnable refresh = () -> {
+            measured.getChildren().clear();
+        };
+
     }
 
 }
+
 
