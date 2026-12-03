@@ -70,8 +70,38 @@ final class OverviewView extends VBox {
                 (javafx.collections.ListChangeListener<com.parallelvisionlab.benchmark.BenchmarkRun>)
                         change -> refresh.run()
         );
-
         refresh.run();
+
+        getChildren().add(
+                UiCards.columns(
+                        UiCards.metric(
+                                "LOGICAL PROCESSORS",
+                                String.valueOf(Runtime.getRuntime().availableProcessors()),
+                                "Available to this JVM"
+                        ),
+                        UiCards.metric(
+                                "GPU PROCESSING",
+                                com.parallelvisionlab.engine.CudaProcessor.available()
+                                        ? "CUDA ready" : "Not built",
+                                "See Live Monitor for driver telemetry"
+                        ),
+                        UiCards.metric(
+                                "JVM HEAP LIMIT",
+                                String.format(
+                                        java.util.Locale.ROOT,
+                                        "%.1f GB",
+                                        Runtime.getRuntime().maxMemory() / 1073741824.0
+                                ),
+                                "Not total system RAM"
+                        ),
+                        UiCards.metric(
+                                "PROCESSING ENGINES",
+                                com.parallelvisionlab.engine.CudaProcessor.available()
+                                        ? "5 available" : "3 available",
+                                "3 Java engines + optional basic/tiled CUDA"
+                        )
+                )
+        );
 
     }
 
