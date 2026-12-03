@@ -72,7 +72,7 @@ final class OverviewView extends VBox {
         );
         refresh.run();
 
-        getChildren().add(
+        getChildren().addAll(
                 UiCards.columns(
                         UiCards.metric(
                                 "LOGICAL PROCESSORS",
@@ -100,6 +100,33 @@ final class OverviewView extends VBox {
                                         ? "5 available" : "3 available",
                                 "3 Java engines + optional basic/tiled CUDA"
                         )
+                ),
+                UiCards.columns(
+                        UiCards.panel(
+                                "Processing workspace",
+                                UiCards.empty(
+                                        "Start a new image experiment",
+                                        "Load an image and inspect it at its original resolution."
+                                ),
+                                workspace
+                        ),
+                        UiCards.panel(
+                                "Latest measured CPU comparison",
+                                measured,
+                                UiCards.label(
+                                        "Measured medians from validated experiments. Lower is faster.",
+                                        "muted"
+                                ),
+                                benchmark
+                        )
+                ),
+                UiCards.panel(
+                        "Hardware telemetry",
+                        UiCards.label(
+                                "Inspect actual CPU/JVM resources and optional NVIDIA load, VRAM, power and temperature.",
+                                "muted"
+                        ),
+                        monitor
                 )
         );
 
