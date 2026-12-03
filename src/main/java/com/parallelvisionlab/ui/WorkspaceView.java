@@ -94,6 +94,22 @@ public final class WorkspaceView extends BorderPane implements AutoCloseable {
         this.session = session;
 
         session.busy.addListener((observable, before, after) -> updateBusy(after));
+
+        getStyleClass().add("workspace");
+
+        clear.setDisable(true);
+
+        open.getStyleClass().add("primary");
+
+        preview.setPreserveRatio(true);
+
+        preview.setSmooth(true);
+
+        preview.setAccessibleText("Selected input image preview");
+
+        empty.setTextAlignment(javafx.scene.text.TextAlignment.CENTER);
+
+        empty.getStyleClass().add("muted");
     }
 
 }
