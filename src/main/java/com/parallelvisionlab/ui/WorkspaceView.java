@@ -65,6 +65,20 @@ public final class WorkspaceView extends BorderPane implements AutoCloseable {
 
     private final ImageView outputPreview = new ImageView();
 
+    private final Label outputEmpty = UiCards.label("Processed image appears here", "muted");
+
+    private PixelImage source;
+
+    private PixelImage result;
+
+    private String sourceName = "image";
+
+    private FilterOperation resultOperation;
+
+    private boolean busy;
+
+    private boolean cancellable;
+
     public WorkspaceView(Stage owner) {
         this(owner, new LabSession());
     }
