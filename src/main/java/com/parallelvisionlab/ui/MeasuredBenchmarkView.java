@@ -41,6 +41,12 @@ final class MeasuredBenchmarkView extends VBox implements AutoCloseable {
         this.session = session;
 
         var preferences = session.preferences.get();
+
+        Spinner<Integer> warmups = new Spinner<>(
+                0,
+                20,
+                preferences.warmups()
+        );
     }
 
     @Override
