@@ -142,6 +142,18 @@ public final class WorkspaceView extends BorderPane implements AutoCloseable {
         radius.setMaxWidth(Double.MAX_VALUE);
 
         sigma.setMaxWidth(Double.MAX_VALUE);
+
+        backend.getItems().setAll(ProcessingEngines.availableBackends());
+
+        backend.setValue(ExecutionBackend.SEQUENTIAL);
+
+        backend.setMaxWidth(Double.MAX_VALUE);
+
+        backend.setId("execution-backend");
+
+        threads.setId("worker-threads");
+
+        threads.setDisable(true);
     }
 
 }
