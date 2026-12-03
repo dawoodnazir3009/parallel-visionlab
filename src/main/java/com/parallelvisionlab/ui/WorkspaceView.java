@@ -210,7 +210,28 @@ public final class WorkspaceView extends BorderPane implements AutoCloseable {
             status.setText("Image loaded. Preview fits the window; original resolution is preserved.");
         });
     }
+
+    private void processImage() {
+        PixelImage input = source;
+        if (input == null) {
+            return;
+        }
+        ProcessingRequest request = new ProcessingRequest(
+                operation.getValue(), radius.getValue(), sigma.getValue());
+        ExecutionBackend selectedBackend = backend.getValue();
+        int workers = selectedBackend == ExecutionBackend.SEQUENTIAL || selectedBackend.gpu() ? 1 :
+                (threads.getValue().equals("Automatic")
+                        ? ProcessingEngines.automaticWorkers()
+                        : Integer.parseInt(threads.getValue()));
+        String execution = selectedBackend.gpu()
+                ? selectedBackend + " (persistent CUDA worker)"
+                : selectedBackend + " (" + workers + " configured worker"
+                        + (workers == 1 ? "" : "s") + ")";
+        int leafRows = threshold.getValue();
+        status.setText("Applying " + request.operation() + " using " + execution + "...");
+    }
 }
+
 
 
 
