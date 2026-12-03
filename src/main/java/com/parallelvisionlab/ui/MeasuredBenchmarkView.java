@@ -83,6 +83,12 @@ final class MeasuredBenchmarkView extends VBox implements AutoCloseable {
                 active.cancel(true);
             }
         });
+
+        for (Spinner<?> spinner : new Spinner<?>[]{
+                warmups, repeats, workers, threshold
+        }) {
+            spinner.disableProperty().bind(session.busy);
+        }
     }
 
     @Override
