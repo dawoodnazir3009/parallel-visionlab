@@ -36,6 +36,8 @@ final class OverviewView extends VBox {
                 );
                 return;
             }
+
+            var run = session.history.getFirst();
         };
 
     }
