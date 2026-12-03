@@ -1,21 +1,15 @@
 package com.parallelvisionlab.model;
 
 public enum FilterOperation {
-    GRAYSCALE,
-    GAUSSIAN,
-    SOBEL,
-    SHARPEN;
+    GRAYSCALE("Grayscale"),
+    GAUSSIAN("Gaussian Blur"),
+    SOBEL("Sobel Edge Detection"),
+    SHARPEN("Sharpen Convolution");
 
     private final String label;
 
-    FilterOperation() {
-        this.label = switch (name()) {
-            case "GRAYSCALE" -> "Grayscale";
-            case "GAUSSIAN" -> "Gaussian Blur";
-            case "SOBEL" -> "Sobel Edge Detection";
-            case "SHARPEN" -> "Sharpen Convolution";
-            default -> name();
-        };
+    FilterOperation(String label) {
+        this.label = label;
     }
 
     public String displayLabel() {
