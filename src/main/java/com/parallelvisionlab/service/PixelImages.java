@@ -7,5 +7,5 @@ import javafx.scene.image.WritableImage;
 
 /** Boundary adapter; processing engines never depend on JavaFX. */
 
-
+public final class PixelImages {
 
