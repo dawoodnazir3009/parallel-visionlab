@@ -74,6 +74,7 @@ final class MeasuredBenchmarkView extends VBox implements AutoCloseable {
         Button run = new Button("Run Backend Comparison");
         run.setId("run-benchmark");
         run.getStyleClass().add("primary");
+        run.disableProperty().bind(session.input.isNull().or(session.busy));
     }
 
     @Override
