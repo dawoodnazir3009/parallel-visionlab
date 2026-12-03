@@ -172,6 +172,35 @@ public final class WorkspaceView extends BorderPane implements AutoCloseable {
         activity.setManaged(false);
 
         cancel.setDisable(true);
+
+        cancel.setOnAction(event -> {
+            if (activeTask != null) {
+                cancel.setDisable(true);
+                status.setText("Cancelling processing...");
+                activeTask.cancel(true);
+            }
+        });
+
+        VBox configuration = UiCards.panel(
+                "Processing configuration",
+                UiCards.columns(
+                        field("Image operation", operation),
+                        field("Execution backend", backend),
+                        field("CPU workers", threads)
+                ),
+                UiCards.columns(
+                        field("Fork/Join leaf rows", threshold),
+                        field("Gaussian radius", radius),
+                        field("Gaussian sigma", sigma)
+                ),
+                new HBox(12, process, cancel, activity),
+                UiCards.label(
+                        "All three Java CPU backends support every filter. CUDA backends appear when the native executable is built and require an NVIDIA driver.",
+                        "sample-notice"
+                )
+        );
+
+        configuration.setId("workspace-configuration");
     }
 
 }
