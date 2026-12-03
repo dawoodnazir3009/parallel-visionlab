@@ -140,6 +140,8 @@ final class MeasuredBenchmarkView extends VBox implements AutoCloseable {
                     return result;
                 }
             };
+
+            progress.progressProperty().bind(active.progressProperty());
         });
     }
 
