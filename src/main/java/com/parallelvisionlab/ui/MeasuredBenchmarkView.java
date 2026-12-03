@@ -43,15 +43,11 @@ final class MeasuredBenchmarkView extends VBox implements AutoCloseable {
         var preferences = session.preferences.get();
 
         Spinner<Integer> warmups = new Spinner<>(
-                0,
-                20,
-                preferences.warmups()
+                0, 20, preferences.warmups()
         );
 
         Spinner<Integer> repeats = new Spinner<>(
-                1,
-                100,
-                preferences.iterations()
+                1, 100, preferences.iterations()
         );
 
         Spinner<Integer> workers = new Spinner<>(
@@ -61,10 +57,15 @@ final class MeasuredBenchmarkView extends VBox implements AutoCloseable {
         );
 
         Spinner<Integer> threshold = new Spinner<>(
-                1,
-                2048,
-                preferences.leafRows()
+                1, 2048, preferences.leafRows()
         );
+
+        session.preferences.addListener((observable, before, after) -> {
+            warmups.getValueFactory().setValue(after.warmups());
+            repeats.getValueFactory().setValue(after.iterations());
+            workers.getValueFactory().setValue(after.workers());
+            threshold.getValueFactory().setValue(after.leafRows());
+        });
     }
 
     @Override
