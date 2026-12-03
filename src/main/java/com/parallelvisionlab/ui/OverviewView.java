@@ -46,6 +46,11 @@ final class OverviewView extends VBox {
 
             for (var result : run.measurements()) {
 
+                var bar = new javafx.scene.control.ProgressBar(
+                        result.medianMs() / largest
+                );
+                bar.setMaxWidth(Double.MAX_VALUE);
+
             }
         };
 
