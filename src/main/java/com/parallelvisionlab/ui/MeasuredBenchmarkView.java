@@ -105,6 +105,9 @@ final class MeasuredBenchmarkView extends VBox implements AutoCloseable {
             );
 
             boolean useCuda = includeCuda.isSelected();
+
+            session.busy.set(true);
+            cancel.setDisable(false);
         });
     }
 
