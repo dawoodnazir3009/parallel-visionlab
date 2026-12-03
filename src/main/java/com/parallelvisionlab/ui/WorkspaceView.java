@@ -201,7 +201,20 @@ public final class WorkspaceView extends BorderPane implements AutoCloseable {
         );
 
         configuration.setId("workspace-configuration");
+
+        save.setDisable(true);
+
+        outputPreview.setPreserveRatio(true);
+
+        outputPreview.setAccessibleText("Processed filter output preview");
+
+        ImagePreviewPane outputCanvas = new ImagePreviewPane(outputPreview, outputEmpty);
+
+        VBox output = UiCards.panel("Processed output", outputCanvas, save);
+
+        setCenter(new VBox(12, configuration, UiCards.columns(input, output)));
     }
 
 }
+
 
