@@ -22,7 +22,6 @@ import javafx.scene.layout.*;
 import javafx.stage.FileChooser;
 import javafx.stage.Stage;
 
-/** Background sequential/multithreaded filters and full-resolution PNG export. */
 public final class WorkspaceView extends BorderPane implements AutoCloseable {
 
     private final ImageLoader loader = new ImageLoader();
@@ -182,7 +181,23 @@ public final class WorkspaceView extends BorderPane implements AutoCloseable {
                 new FileChooser.ExtensionFilter("All files", "*.*"));
         return chooser.showOpenDialog(owner);
     }
+
+    private void chooseImage() {
+        File file = chooseImageFile();
+        if (file == null) {
+            return;
+        }
+        status.setText("Loading " + file.getName() + "...");
+        Task<LoadedImage> task = new Task<>() {
+            @Override
+            protected LoadedImage call() throws Exception {
+                Image image = loader.load(file.toPath());
+                return new LoadedImage(image, PixelImages.fromFx(image));
+            }
+        };
+    }
 }
+
 
 
 
