@@ -14,10 +14,6 @@ public enum FilterOperation {
         this.fileSuffix = fileSuffix;
     }
 
-    public String displayLabel() {
-        return label;
-    }
-
     public String fileSuffix() {
         return fileSuffix;
     }
