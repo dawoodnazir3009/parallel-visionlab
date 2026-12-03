@@ -274,8 +274,16 @@ final class WorkspaceView extends BorderPane implements AutoCloseable {
         runTask(task, ignored ->
                 status.setText("Full-resolution PNG saved to " + file.getAbsolutePath()));
     }
-}
 
+    private void resetOutput() {
+        engines.clearCudaResults();
+        result = null;
+        resultOperation = null;
+        outputPreview.setImage(null);
+        outputEmpty.setVisible(true);
+        save.setDisable(true);
+    }
+}
 
 
 
